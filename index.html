@@ -1101,6 +1101,7 @@ async function aRev(){var R=await call('/rest/v1/reviews?select=*&order=created_
 function csv(R){var q=function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'},t='Nom,Email,Téléphone,Niveau,Rôle,Inscription\n'+R.map(function(r){return [r.full_name,r.email,r.phone,r.level,r.role,fd(r.created_at)].map(q).join(',')}).join('\n'),a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='inscrits.csv';a.click()}
 async function aUsr(){var R=await call('/rest/v1/rpc/admin_list_users',{m:'POST',b:{}}),w=$('abody');w.textContent='';
+  try{var UC=await call('/rest/v1/rpc/admin_unconfirmed',{m:'POST',b:{}});if(Array.isArray(UC)&&UC.length)R=R.filter(function(r){return UC.indexOf(r.id)<0})}catch(e){}
   var f=h('input');f.type='search';f.placeholder='Chercher par nom, email, niveau';f.style.marginBottom='10px';w.appendChild(f);
   var ex=h('button','sm','Exporter en CSV');ex.onclick=function(){csv(R)};w.appendChild(ex);var L=h('div');w.appendChild(L);
   function draw(){L.textContent='';var q=f.value.toLowerCase(),M=R.filter(function(r){return (r.full_name+' '+r.email+' '+r.level+' '+r.phone).toLowerCase().indexOf(q)>=0});
