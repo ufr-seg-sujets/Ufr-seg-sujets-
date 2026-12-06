@@ -445,7 +445,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <button class="sc c3" data-v="help"><div><h3>Cours de renforcement</h3><p>Contacte une personne qui t’aide dans ta matière.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="40" height="30" rx="3" fill="#fff"/><path d="M12 36l9-9 7 6 12-14"/><path d="M33 19h7v7"/><path d="M26 42v10M18 52h16"/><circle cx="50" cy="16" r="8" fill="#fff"/><path d="M47 24h6M48 28h4"/></svg><span class="go">↗</span></button>
       <button class="sc c1" data-v="avis"><div><h3>Donner mon avis</h3><p>Il sera relu avant d’être publié.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h44v30H30l-12 10V42h-8z" fill="#fff"/><path d="M32 18l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd21f"/></svg><span class="go">↗</span></button>
     <button class="sc c1" data-v="prop"><div><h3>Proposer un sujet</h3><p>Envoie un PDF ou des photos, validés avant publication.</p></div><span class="go">↗</span></button>
-      <button class="sc c3" data-v="pay"><div><h3>Abonnement</h3><p>1 000 F par an : tous les sujets + téléchargement.</p></div><span class="go">↗</span></button>
+      <button class="sc c3" id="payc" data-v="pay"><div><h3>Abonnement</h3><p>1 000 F par an : tous les sujets + téléchargement.</p></div><span class="go">↗</span></button>
       <button class="sc c2" data-v="me"><div><h3>Mon compte</h3><p>Nom, téléphone, mot de passe.</p></div><span class="go">↗</span></button>
       <button class="sc c2" id="admcard" data-v="adm" hidden><div><h3>Administration</h3><p>Sujets, annonces, examens, avis, inscrits.</p></div><span class="go">↗</span></button>
     </div>
@@ -489,8 +489,8 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <label for="np2">Nouveau mot de passe (8 caractères minimum)</label><div class="pw"><input id="np2" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="np2">Voir</button></div>
       <button class="btn full" type="submit">Changer <span>↗</span></button>
     </form>
-    <h3>Abonnement</h3>
-    <button class="btn full alt" type="button" data-v="pay">Voir mon abonnement</button>
+    <h3 id="abh">Abonnement</h3>
+    <button class="btn full alt" id="abb" type="button" data-v="pay">Voir mon abonnement</button>
     <h3>Fichiers enregistrés</h3>
     <p class="note" id="sto"></p>
     <button class="btn full alt" id="stx" type="button">Libérer l’espace du téléphone</button>
@@ -582,16 +582,16 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
   <h3 id="welt">Bienvenue</h3>
   <p class="note">Merci de rejoindre l’application <b>UFR SEG sujets</b>. Tu y trouves :</p>
   <ul>
-    <li><i>📚</i><div><b>Les anciens sujets de ton niveau</b><span>3 sujets à lire gratuitement, puis un abonnement de 1 000 F par an pour tout lire et tout télécharger.</span></div></li>
+    <li><i>📚</i><div><b>Les anciens sujets de ton niveau</b><span>Tous les sujets sont gratuits : tu peux les lire et les télécharger quand tu veux.</span></div></li>
     <li><i>📢</i><div><b>Annonces et calendrier des examens</b><span>Disponibles même sans internet.</span></div></li>
     <li><i>📞</i><div><b>Cours de renforcement</b><span>Des contacts pour t’aider dans ta matière.</span></div></li>
   </ul>
   <h4 style="margin:14px 0 6px">Clause de confidentialité</h4>
   <div class="priv">
-    <p><b>Données que nous gardons.</b> Ton nom, ton email, ton numéro de téléphone, ton niveau, tes avis, les sujets que tu proposes, les sujets gratuits que tu as ouverts et, si tu t’abonnes, la capture d’écran de ton paiement.</p>
-    <p><b>Pourquoi.</b> Uniquement pour gérer ton compte, ton accès aux sujets, ton abonnement et t’envoyer les annonces de l’application.</p>
+    <p><b>Données que nous gardons.</b> Ton nom, ton email, ton numéro de téléphone, ton niveau, tes avis, les sujets que tu proposes et les sujets que tu as ouverts.</p>
+    <p><b>Pourquoi.</b> Uniquement pour gérer ton compte, ton accès aux sujets et t’envoyer les annonces de l’application.</p>
     <p><b>Mot de passe.</b> Il est protégé. Personne, pas même l’administrateur, ne peut le lire.</p>
-    <p><b>Qui peut voir tes données.</b> L’administrateur de l’application (nom, email, téléphone, niveau, paiements). Les autres étudiants ne voient jamais tes informations : seul ton prénom apparaît à côté d’un avis que tu publies.</p>
+    <p><b>Qui peut voir tes données.</b> L’administrateur de l’application (nom, email, téléphone, niveau). Les autres étudiants ne voient jamais tes informations : seul ton prénom apparaît à côté d’un avis que tu publies.</p>
     <p><b>Partage.</b> Tes données ne sont ni vendues ni données à des tiers. Elles sont hébergées chez des prestataires techniques (hébergement, base de données, envoi d’emails) qui servent seulement à faire fonctionner l’application.</p>
     <p><b>Tes droits.</b> Tu peux demander à corriger ou à supprimer ton compte et tes données en contactant le responsable depuis l’onglet « Aide ».</p>
     <p><b>Usage des sujets.</b> Les sujets sont réservés à ton usage personnel. Ne partage pas ton compte.</p>
@@ -793,8 +793,8 @@ async function getBlob(path,keep){var c=await caches.open('ufr-files-v1'),k=new 
   var j=await call('/storage/v1/object/sign/sujets/'+path.split('/').map(encodeURIComponent).join('/'),{m:'POST',b:{expiresIn:600}}),r=await fetchT(U+'/storage/v1'+j.signedURL,120000);
   if(!r.ok)throw new Error('Téléchargement impossible');var raw=await r.blob(),t=/\.pdf$/i.test(path)?'application/pdf':(raw.type||'application/octet-stream'),b=new Blob([raw],{type:t});
   if(keep!==false){await c.put(k,new Response(b,{headers:{'Content-Type':t}}));saved[path]=1}return b}
-var ACC=null,FREE=3,PRICE='1 000';
-function accSub(){return !!(ACC&&ACC.sub&&(!ACC.exp||new Date(ACC.exp)>new Date()))}
+var GRATUIT=true,ACC=null,FREE=3,PRICE='1 000'; /* GRATUIT=true : tout est gratuit. Mettre false pour revenir au mode abonnement */
+function accSub(){if(GRATUIT)return true;return !!(ACC&&ACC.sub&&(!ACC.exp||new Date(ACC.exp)>new Date()))}
 function dk(s){return (s.level||'')+'|'+(s.subject||'')+'|'+(s.year||'')+'|'+(s.kind||'')}
 function accSave(){if(S)ls('ufr_acc',{id:S.uid,a:ACC})}
 async function loadAcc(){if(OFF){var c=ls('ufr_acc');ACC=(c&&S&&c.id===S.uid)?c.a:null;return}
@@ -818,7 +818,7 @@ function vidBtns(L,withSubj){var d=h('div');d.style.cssText='display:flex;gap:8p
 async function saveAll(L){var todo=L.filter(function(s){return !saved[s.file_path]});
   for(var i=0;i<todo.length;i++){toast('Enregistrement '+(i+1)+' sur '+todo.length+'…');try{await getBlob(todo[i].file_path)}catch(e){toast('Interrompu : vérifie ta connexion.');drawSubs();return}}
   toast('Tous les fichiers sont enregistrés sur ton téléphone.');drawSubs()}
-function drawAcc(c){if(!ACC)return;var ab=h('div','box'),full=accSub();
+function drawAcc(c){if(GRATUIT||!ACC)return;var ab=h('div','box'),full=accSub();
   if(full){ab.className='box pay-ok';ab.appendChild(h('b',null,'✓ Abonnement actif'));ab.appendChild(h('small',null,(ACC.exp?'Jusqu’au '+fdl(ACC.exp)+' · ':'')+'tous les sujets et téléchargement à volonté.'))}
   else{var left=Math.max(0,FREE-ACC.opened.length);
     ab.appendChild(h('b',null,left?'Accès gratuit : '+left+' sujet'+(left>1?'s':'')+' à consulter sur '+FREE:'Tes '+FREE+' sujets gratuits sont utilisés'));
@@ -885,6 +885,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&!nav
 function showWel(read){if(!S)return;var n=(P&&P.full_name||'').split(' ')[0];$('welt').textContent=n?'Bienvenue, '+n+' !':'Bienvenue !';
   if(read){$('welck').hidden=true;$('welgo').hidden=true;$('welx').hidden=false}else{if(ls('ufr_wel_'+S.uid))return showOnb();$('welck').hidden=false;$('welgo').hidden=false;$('welx').hidden=true;$('welok').checked=false;$('welgo').disabled=true}
   $('wel').hidden=false;try{$('wel').querySelector('.ob').scrollTop=0}catch(e){}}
+if(GRATUIT){['payc','abh','abb'].forEach(function(i){$(i).hidden=true})}
 $('welok').onchange=function(){$('welgo').disabled=!this.checked};
 $('welgo').onclick=function(){if(!$('welok').checked)return;if(S)ls('ufr_wel_'+S.uid,Date.now());$('wel').hidden=true;showOnb()};
 $('privb').onclick=function(){showWel(true)};
@@ -1003,8 +1004,8 @@ function sl(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 async function admView(){var c=$('atabs'),w=$('abody'),n=0;
   try{n=(await call('/rest/v1/submissions?select=id&status=eq.pending')).length}catch(e){}
   c.textContent='';
-  [['pro','À valider'+(n?' ('+n+')':'')],['lot','Import en lot'],['subs','Sujets'],['ann','Annonces'],['cal','Examens'],['pay','Paiements'],['hlp','Aide'],['sta','Stats'],['vid','Vidéos'],['set','Réglages'],['rev','Avis'],['usr','Inscrits']].forEach(function(t){var b=h('button',t[0]===AT?'on':'',t[1]);b.onclick=function(){AT=t[0];admView()};c.appendChild(b)});
-  loading(w);({pro:aPro,lot:aLot,subs:aSubs,ann:aAnn,cal:aCal,pay:aPay,hlp:aHlp,sta:aSta,vid:aVid,set:aSet,rev:aRev,usr:aUsr})[AT]().catch(function(){w.textContent='Impossible de charger cette partie.'})}
+  [['pro','À valider'+(n?' ('+n+')':'')],['lot','Import en lot'],['subs','Sujets'],['ann','Annonces'],['cal','Examens'],['hlp','Aide'],['sta','Stats'],['vid','Vidéos'],['set','Réglages'],['rev','Avis'],['usr','Inscrits']].forEach(function(t){var b=h('button',t[0]===AT?'on':'',t[1]);b.onclick=function(){AT=t[0];admView()};c.appendChild(b)});
+  if(GRATUIT&&AT==='pay')AT='pro';loading(w);({pro:aPro,lot:aLot,subs:aSubs,ann:aAnn,cal:aCal,pay:aPay,hlp:aHlp,sta:aSta,vid:aVid,set:aSet,rev:aRev,usr:aUsr})[AT]().catch(function(){w.textContent='Impossible de charger cette partie.'})}
 async function aPro(){var R=await call('/rest/v1/submissions?select=*&status=eq.pending&order=created_at.asc'),w=$('abody');w.textContent='';
   if(!R.length)w.appendChild(h('div','box','Aucun sujet en attente.'));
   R.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.subject)+'</b><small>'+esc(r.level)+' · '+ay(r.year)+' · '+(r.kind==='corrige'?'corrigé':'sujet')+' · '+esc(r.author_name)+' · '+r.file_paths.length+' fichier(s) · '+fd(r.created_at)+'</small>';
@@ -1065,10 +1066,10 @@ async function aVid(){var R=await call('/rest/v1/videos?select=*&order=created_a
 async function aSta(){var w=$('abody');w.textContent='';loading(w);var d;try{d=await call('/rest/v1/rpc/admin_stats',{m:'POST',b:{}})}catch(x){fail(w,'Statistiques indisponibles (le fichier SQL a-t-il été lancé ?).',aSta);return}
   w.textContent='';var tot=d.total||0,pc=tot?Math.round((d.subs||0)*100/tot):0,money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' F'};
   var g=h('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
-  [['Inscrits',tot],['Abonnés actifs',d.subs||0],['Taux d’abonnement',pc+' %'],['Paiements à valider',d.pending||0],['Nouveaux (7 jours)',d.new7||0],['Nouveaux (30 jours)',d.new30||0]].forEach(function(x){var b=h('div','box'),v=h('b',null,String(x[1]));v.style.cssText='display:block;font-size:26px';b.appendChild(v);b.appendChild(h('small',null,x[0]));g.appendChild(b)});w.appendChild(g);
-  var rv=h('div','box');rv.appendChild(h('b',null,'Argent encaissé : '+money(d.revenue||0)));rv.appendChild(h('small',null,'Total des paiements validés.'));rv.style.marginTop='10px';w.appendChild(rv);
+  (GRATUIT?[['Inscrits',tot],['Nouveaux (7 jours)',d.new7||0],['Nouveaux (30 jours)',d.new30||0]]:[['Inscrits',tot],['Abonnés actifs',d.subs||0],['Taux d’abonnement',pc+' %'],['Paiements à valider',d.pending||0],['Nouveaux (7 jours)',d.new7||0],['Nouveaux (30 jours)',d.new30||0]]).forEach(function(x){var b=h('div','box'),v=h('b',null,String(x[1]));v.style.cssText='display:block;font-size:26px';b.appendChild(v);b.appendChild(h('small',null,x[0]));g.appendChild(b)});w.appendChild(g);
+  if(!GRATUIT){var rv=h('div','box');rv.appendChild(h('b',null,'Argent encaissé : '+money(d.revenue||0)));rv.appendChild(h('small',null,'Total des paiements validés.'));rv.style.marginTop='10px';w.appendChild(rv)}
   w.appendChild(h('h3',null,'Par niveau'));
-  (d.levels||[]).forEach(function(l){var b=h('div','box');b.appendChild(h('b',null,l.level||'Sans niveau'));b.appendChild(h('small',null,l.n+' inscrit'+(l.n>1?'s':'')+' · '+l.subs+' abonné'+(l.subs>1?'s':'')+' ('+(l.n?Math.round(l.subs*100/l.n):0)+' %)'));w.appendChild(b)})}
+  (d.levels||[]).forEach(function(l){var b=h('div','box');b.appendChild(h('b',null,l.level||'Sans niveau'));b.appendChild(h('small',null,l.n+' inscrit'+(l.n>1?'s':'')+(GRATUIT?'':' · '+l.subs+' abonné'+(l.subs>1?'s':'')+' ('+(l.n?Math.round(l.subs*100/l.n):0)+' %)')));w.appendChild(b)})}
 async function aPay(){var w=$('abody');w.textContent='';
   var P1=await call('/rest/v1/payments?select=*&status=eq.pending&provider=eq.manual&order=created_at.asc'),L=[];try{L=await call('/rest/v1/rpc/admin_list_subs',{m:'POST',b:{}})}catch(e){}
   w.appendChild(h('h3',null,'Paiements à vérifier'));
@@ -1110,7 +1111,7 @@ async function aUsr(){var R=await call('/rest/v1/rpc/admin_list_users',{m:'POST'
       if(r.id!==S.uid){var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center';
         if(r.role!=='admin'){var sel=h('select');sel.style.cssText='width:auto;padding:10px 14px';sel.innerHTML=(LV.indexOf(r.level)<0?'<option>'+esc(r.level)+'</option>':'')+LX;sel.value=r.level;
           sel.onchange=async function(){try{await call('/rest/v1/profiles?id=eq.'+r.id,{m:'PATCH',prefer:'return=minimal',b:{level:sel.value}});r.level=sel.value;toast('Niveau modifié.')}catch(x){toast(msg(x));aUsr()}};d.appendChild(sel)}
-        if(r.role!=='admin'){var sb2=h('button','sm','Abonner 1 an');sb2.onclick=async function(){if(!confirm('Activer 1 an d’abonnement pour '+r.full_name+' ?'))return;try{await call('/rest/v1/rpc/admin_grant_subscription',{m:'POST',b:{uid:r.id}});toast('Abonnement activé.')}catch(x){toast(msg(x))}};d.appendChild(sb2);var ub=h('button','sm','Désabonner');ub.onclick=async function(){if(!confirm('Désabonner '+r.full_name+' ? Il perdra l’accès aux sujets et au téléchargement.'))return;try{await call('/rest/v1/rpc/admin_revoke_subscription',{m:'POST',b:{uid:r.id}});toast('Compte désabonné.')}catch(x){toast(msg(x))}};d.appendChild(ub)}
+        if(r.role!=='admin'&&!GRATUIT){var sb2=h('button','sm','Abonner 1 an');sb2.onclick=async function(){if(!confirm('Activer 1 an d’abonnement pour '+r.full_name+' ?'))return;try{await call('/rest/v1/rpc/admin_grant_subscription',{m:'POST',b:{uid:r.id}});toast('Abonnement activé.')}catch(x){toast(msg(x))}};d.appendChild(sb2);var ub=h('button','sm','Désabonner');ub.onclick=async function(){if(!confirm('Désabonner '+r.full_name+' ? Il perdra l’accès aux sujets et au téléchargement.'))return;try{await call('/rest/v1/rpc/admin_revoke_subscription',{m:'POST',b:{uid:r.id}});toast('Compte désabonné.')}catch(x){toast(msg(x))}};d.appendChild(ub)}
         var ro=h('button','sm',r.role==='admin'?'Retirer admin':'Rendre admin');
         ro.onclick=async function(){if(!confirm((r.role==='admin'?'Retirer les droits d’administrateur à ':'Rendre administrateur ')+r.full_name+' ?'))return;try{await call('/rest/v1/rpc/admin_set_role',{m:'POST',b:{uid:r.id,new_role:r.role==='admin'?'student':'admin'}});toast('Rôle modifié.');aUsr()}catch(x){toast(msg(x))}};d.appendChild(ro);
         if(r.role!=='admin'){var del=h('button','sm','Supprimer');del.onclick=async function(){if(!confirm('Supprimer définitivement le compte de '+r.full_name+' ?'))return;try{await call('/rest/v1/rpc/admin_delete_user',{m:'POST',b:{uid:r.id}});toast('Compte supprimé.');aUsr()}catch(x){toast(msg(x))}};d.appendChild(del)}
