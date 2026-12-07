@@ -626,9 +626,9 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
 <script>
 (function(){
 var U='https://ukrznseniopoyrrljjvv.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrcnpuc2VuaW9wb3lycmxqanZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNjY0MzAsImV4cCI6MjEwODY0MjQzMH0.iEn8d6h5dlrud2sWm9dmhtpcIG_6meYTp8adc_tOFPw';
-var BR={L3:['EAAF','ETRH','MOSEF','CCF','MADO'],M:['EAAF','ETRH','MOSEF','GCF','MADO']};
-var LV=['Licence 1','Licence 2'];BR.L3.forEach(function(b){LV.push('Licence 3 '+b)});['Master 1','Master 2'].forEach(function(m){BR.M.forEach(function(b){LV.push(m+' '+b)})});
-function optGroups(g){var o='<option>Licence 1</option><option>Licence 2</option><optgroup label="Licence 3">'+(g?'<option value="Licence 3">Licence 3 (toutes les filières)</option>':'')+BR.L3.map(function(b){return '<option>Licence 3 '+b+'</option>'}).join('')+'</optgroup>';
+var BR={L12:['AES','EAD'],L3:['AES','EAD','EAAF','ETRH','MOSEF','CCF','MADO'],M:['EAAF','ETRH','MOSEF','GCF','MADO']};
+var LV=[];['Licence 1','Licence 2'].forEach(function(l){BR.L12.forEach(function(b){LV.push(l+' '+b)})});BR.L3.forEach(function(b){LV.push('Licence 3 '+b)});['Master 1','Master 2'].forEach(function(m){BR.M.forEach(function(b){LV.push(m+' '+b)})});
+function optGroups(g){var o='';['Licence 1','Licence 2'].forEach(function(l){o+='<optgroup label="'+l+'">'+(g?'<option value="'+l+'">'+l+' (toutes les filières)</option>':'')+BR.L12.map(function(b){return '<option>'+l+' '+b+'</option>'}).join('')+'</optgroup>'});o+='<optgroup label="Licence 3">'+(g?'<option value="Licence 3">Licence 3 (toutes les filières)</option>':'')+BR.L3.map(function(b){return '<option>Licence 3 '+b+'</option>'}).join('')+'</optgroup>';
   ['Master 1','Master 2'].forEach(function(m){o+='<optgroup label="'+m+'">'+(g?'<option value="'+m+'">'+m+' (toutes les filières)</option>':'')+BR.M.map(function(b){return '<option>'+m+' '+b+'</option>'}).join('')+'</optgroup>'});return o}
 var LX=optGroups(false);
 function lvm(t,m){return t==null||t===m||(m||'').indexOf(t+' ')===0}
@@ -740,7 +740,7 @@ $('rs').onclick=async function(){say('');try{await call('/auth/v1/resend',{m:'PO
 var OFF=false,saved={};
 function setOff(){$('v_home').classList.toggle('off',OFF);$('offn').hidden=!OFF}
 async function enter(){
-  try{await enterOn();OFF=false;setOff();prefetchInfo();drawBell();showWel();regPer();if(/[?&]paid=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){view('pay');checkPaid()},400)}if(P&&(P.level==='Licence 3'||P.level==='Master'))toast('Choisis ta filière dans Mon compte pour voir les sujets qui te concernent.');if($('onb').hidden)checkNews()}
+  try{await enterOn();OFF=false;setOff();prefetchInfo();drawBell();showWel();regPer();if(/[?&]paid=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){view('pay');checkPaid()},400)}if(P&&/^(Licence [123]|Master)$/.test(P.level||''))toast('Choisis ta filière dans Mon compte pour voir les sujets qui te concernent.');if($('onb').hidden)checkNews()}
   catch(x){var c=ls('ufr_p');
     if(S&&c&&c.id===S.uid&&(!navigator.onLine||/fetch|network|load failed/i.test(x.message||''))){P=c.p;CFG=ls('ufr_cfg')||{};OFF=true;setOff();$('hi').textContent='Bonjour '+(P.full_name||'').split(' ')[0];$('admcard').hidden=true;$('lo').textContent='Déconnexion';view('home');show('dash');regOne();toast('Pas de connexion : tes fichiers enregistrés restent disponibles.')}
     else throw x}}
@@ -763,8 +763,8 @@ function view(n){if(OFF&&n!=='home'&&n!=='subs'&&n!=='news'&&n!=='info'&&n!=='he
   if(n==='subs')loadSubs();if(n==='info'){$('isw').scrollLeft=0;stepSet(0);loadInfo()}if(n==='help')drawHelp().catch(function(){});if(n==='avis')loadMine();if(n==='adm')admView();if(n==='me')fillMe();if(n==='prop')loadProp();if(n==='pay')loadPay();if(n==='news')drawNews();if(n==='home'){drawNext();drawBell()}}
 document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){view(b.dataset.v)}});
 $('lo').onclick=function(){if(!S){openAuth(true);return}call('/auth/v1/logout',{m:'POST',quiet:true}).catch(function(){});S=null;P=null;ls('ufr_s',null);try{caches.delete('ufr-state')}catch(e){}show(null)};
-function brOpts(c){var o='';if(c==='Licence 3')BR.L3.forEach(function(b){o+='<option>Licence 3 '+b+'</option>'});else['Master 1','Master 2'].forEach(function(m){BR.M.forEach(function(b){o+='<option>'+m+' '+b+'</option>'})});return o}
-function fillMe(){var lg=P.level==='Licence 3'||P.level==='Master';$('brw').hidden=!lg;if(lg)$('br').innerHTML=brOpts(P.level);savedSet().then(function(o){var n=Object.keys(o).length;$('sto').textContent=n?n+' fichier(s) enregistré(s) sur ce téléphone.':'Aucun fichier enregistré.'}).catch(function(){});$('m1').value=P.full_name||'';$('m2').value=(P.phone||'').replace(/^\+225/,'')}
+function brOpts(c){var o='';if(c==='Licence 1'||c==='Licence 2')BR.L12.forEach(function(b){o+='<option>'+c+' '+b+'</option>'});else if(c==='Licence 3')BR.L3.forEach(function(b){o+='<option>Licence 3 '+b+'</option>'});else['Master 1','Master 2'].forEach(function(m){BR.M.forEach(function(b){o+='<option>'+m+' '+b+'</option>'})});return o}
+function fillMe(){var lg=/^(Licence [123]|Master)$/.test(P.level||'');$('brw').hidden=!lg;if(lg)$('br').innerHTML=brOpts(P.level);savedSet().then(function(o){var n=Object.keys(o).length;$('sto').textContent=n?n+' fichier(s) enregistré(s) sur ce téléphone.':'Aucun fichier enregistré.'}).catch(function(){});$('m1').value=P.full_name||'';$('m2').value=(P.phone||'').replace(/^\+225/,'')}
 $('stx').onclick=async function(){if(!confirm('Supprimer les fichiers enregistrés sur ce téléphone ?'))return;try{await caches.delete('ufr-files-v1');saved={};$('sto').textContent='Aucun fichier enregistré.';toast('Espace libéré.')}catch(e){toast('Impossible de libérer l’espace.')}};
 $('brb').onclick=async function(){var v=$('br').value;try{await call('/rest/v1/rpc/set_my_branch',{m:'POST',b:{p_level:v}});P.level=v;ls('ufr_p',{id:S.uid,p:P});ls('ufr_subs',null);ls('ufr_exams',null);$('brw').hidden=true;toast('Filière enregistrée : '+v)}catch(x){toast(msg(x))}};
 $('m2').oninput=function(){this.value=this.value.replace(/\D/g,'')};
@@ -809,8 +809,8 @@ async function loadSubs(){loading($('subs'));
   if(!OFF){try{D.vid=await call('/rest/v1/videos?select=*&order=created_at.desc',{quiet:true});ls('ufr_vid',D.vid)}catch(e){D.vid=ls('ufr_vid')||[]}}else D.vid=[];
   drawSubs()}
 function ytOk(u){return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u||'')}
-var FIL={EAAF:'Économie agricole et agro forestier',ETRH:'Économie du travail et ressources humaines',MOSEF:'Modernisation statistiques et financier',MADO:'management des organisations',CCF:'contrôle comptabilité financière',GCF:'gestion contrôle finance'};
-function ytSearch(mat){var fm=String(P.level||'').match(/\s+(EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/),fil=fm?FIL[fm[1]]:'',lv=String(P.level||'').replace(/\s+(EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/,''),base=String(mat||'').replace(/\s*\(.*\)\s*$/,'').trim(),d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
+var FIL={EAAF:'Économie agricole et agro forestier',ETRH:'Économie du travail et ressources humaines',MOSEF:'Modernisation statistiques et financier',MADO:'management des organisations',AES:'Administration économique et sociale',EAD:'EAD',CCF:'contrôle comptabilité financière',GCF:'gestion contrôle finance'};
+function ytSearch(mat){var fm=String(P.level||'').match(/\s+(AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/),fil=fm?FIL[fm[1]]:'',lv=String(P.level||'').replace(/\s+(AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/,''),base=String(mat||'').replace(/\s*\(.*\)\s*$/,'').trim(),d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
   [['▶ Exercices corrigés','exercices corrigés'],['▶ Cours et explications','cours explications']].forEach(function(x){var a=h('a','sm alt',x[0]);a.href='https://www.youtube.com/results?search_query='+encodeURIComponent((base+' '+lv+' '+fil+' sciences économiques et gestion '+x[1]).replace(/\s+/g,' ').trim());a.target='_blank';a.rel='noopener';a.style.textDecoration='none';d.appendChild(a)});return d}
 function vnorm(x){return String(x||'').replace(/\s*\(.*\)\s*$/,'').trim().toLowerCase()}
 function vidBtns(L,withSubj){var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
