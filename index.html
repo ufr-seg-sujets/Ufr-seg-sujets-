@@ -280,6 +280,7 @@ h1{animation:up .9s .1s backwards}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a45">
+<script>try{var _t=JSON.parse(localStorage.getItem("ufr_theme"));if(_t)document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -322,7 +323,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <button class="burger" id="bg" aria-label="Menu">☰</button>
       <nav class="menu" id="mn">
       <a href="#services">Services</a><a href="#avis">Avis</a><a href="#objectif">Notre objectif</a><a href="#" data-auth>Espace étudiant</a>
-    <a href="#" id="shr">Partager l’application</a><a href="#" id="inst" hidden>Installer l’application</a></nav>
+    <a href="#" id="thm">Apparence</a><a href="#" id="shr">Partager l’application</a><a href="#" id="inst" hidden>Installer l’application</a></nav>
     </div>
     <div class="in">
       <h1>Toute l’<em>UFR SEG</em> dans ta poche<em>.</em></h1>
@@ -467,7 +468,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <label for="q1">Niveau</label><select id="q1"></select>
       <label for="q2">Matière</label><input id="q2" required>
       <label for="q3">Année de fin (2024 pour 2023-2024)</label><input id="q3" type="number" min="2000" max="2100" required>
-      <label for="q4">Type</label><select id="q4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option></select>
+      <label for="q4">Type</label><select id="q4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option></select>
       <label for="q5">Fichiers (PDF ou photos, 10 maximum, 15 Mo chacun)</label><input id="q5" type="file" accept="application/pdf,image/*" multiple required>
       <button class="btn full" type="submit">Envoyer <span>↗</span></button>
     </form>
@@ -483,7 +484,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <button class="btn full" type="submit">Enregistrer <span>↗</span></button>
     </form>
     <div id="brw" hidden><h3>Ta filière</h3><p class="note">Ton compte a été créé avant les filières. Choisis la tienne pour voir les sujets qui te concernent.</p><select id="br"></select><button class="btn full" id="brb" type="button" style="margin-top:12px">Enregistrer ma filière <span>↗</span></button></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="sm" id="shr2" type="button">Partager l’application</button><button class="sm" id="privb" type="button">Clause de confidentialité</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="sm" id="thm2" type="button">Apparence</button><button class="sm" id="shr2" type="button">Partager l’application</button><button class="sm" id="privb" type="button">Clause de confidentialité</button></div>
     <h3>Mot de passe</h3>
     <form id="fp">
       <label for="np2">Nouveau mot de passe (8 caractères minimum)</label><div class="pw"><input id="np2" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="np2">Voir</button></div>
@@ -626,7 +627,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
 <script>
 (function(){
 var U='https://ukrznseniopoyrrljjvv.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrcnpuc2VuaW9wb3lycmxqanZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNjY0MzAsImV4cCI6MjEwODY0MjQzMH0.iEn8d6h5dlrud2sWm9dmhtpcIG_6meYTp8adc_tOFPw';
-var BR={L12:['AES','EAD'],L3:['AES','EAD','EAAF','ETRH','MOSEF','CCF','MADO'],M:['EAAF','ETRH','MOSEF','GCF','MADO']};
+var BR={L12:['SEG','AES','EAD'],L3:['AES','EAD','EAAF','ETRH','MOSEF','CCF','MADO'],M:['EAAF','ETRH','MOSEF','GCF','MADO']};
 var LV=[];['Licence 1','Licence 2'].forEach(function(l){BR.L12.forEach(function(b){LV.push(l+' '+b)})});BR.L3.forEach(function(b){LV.push('Licence 3 '+b)});['Master 1','Master 2'].forEach(function(m){BR.M.forEach(function(b){LV.push(m+' '+b)})});
 function optGroups(g){var o='';['Licence 1','Licence 2'].forEach(function(l){o+='<optgroup label="'+l+'">'+(g?'<option value="'+l+'">'+l+' (toutes les filières)</option>':'')+BR.L12.map(function(b){return '<option>'+l+' '+b+'</option>'}).join('')+'</optgroup>'});o+='<optgroup label="Licence 3">'+(g?'<option value="Licence 3">Licence 3 (toutes les filières)</option>':'')+BR.L3.map(function(b){return '<option>Licence 3 '+b+'</option>'}).join('')+'</optgroup>';
   ['Master 1','Master 2'].forEach(function(m){o+='<optgroup label="'+m+'">'+(g?'<option value="'+m+'">'+m+' (toutes les filières)</option>':'')+BR.M.map(function(b){return '<option>'+m+' '+b+'</option>'}).join('')+'</optgroup>'});return o}
@@ -777,7 +778,7 @@ $('md').onclick=async function(){if(!confirm('Supprimer définitivement ton comp
 function loadProp(){$('q1').value=P.level;
   call('/rest/v1/submissions?select=subject,level,year,kind,status&user_id=eq.'+S.uid+'&order=created_at.desc').then(function(R){var w=$('mq');w.textContent='';
     if(!R.length)w.appendChild(h('div','box','Tu n’as encore rien proposé.'));
-    R.forEach(function(r){var b=h('div','box');b.appendChild(h('b',null,r.subject));b.appendChild(h('small',null,r.level+' · '+ay(r.year)+' · '+(r.kind==='corrige'?'corrigé':'sujet')+' · '+(r.status==='pending'?'en attente de validation':r.status==='approved'?'publié, merci !':'non retenu')));w.appendChild(b)})}).catch(function(){$('mq').textContent=''})}
+    R.forEach(function(r){var b=h('div','box');b.appendChild(h('b',null,r.subject));b.appendChild(h('small',null,r.level+' · '+ay(r.year)+' · '+KL(r.kind)+' · '+(r.status==='pending'?'en attente de validation':r.status==='approved'?'publié, merci !':'non retenu')));w.appendChild(b)})}).catch(function(){$('mq').textContent=''})}
 $('fq').onsubmit=async function(e){e.preventDefault();var F=Array.prototype.slice.call($('q5').files),paths=[],sizes=[];
   if(!F.length)return;if(F.length>10)return toast('10 fichiers maximum.');
   for(var i=0;i<F.length;i++){if(F[i].size>15*1024*1024)return toast('Un fichier dépasse 15 Mo.');if(!/^(application\/pdf|image\/)/.test(F[i].type))return toast('Seuls les PDF et les photos sont acceptés.')}
@@ -795,6 +796,7 @@ async function getBlob(path,keep){var c=await caches.open('ufr-files-v1'),k=new 
   if(keep!==false){await c.put(k,new Response(b,{headers:{'Content-Type':t}}));saved[path]=1}return b}
 var GRATUIT=true,ACC=null,FREE=3,PRICE='1 000'; /* GRATUIT=true : tout est gratuit. Mettre false pour revenir au mode abonnement */
 function accSub(){if(GRATUIT)return true;return !!(ACC&&ACC.sub&&(!ACC.exp||new Date(ACC.exp)>new Date()))}
+function KL(k){return k==='corrige'?'corrigé':k==='cours'?'cours':'sujet'}
 function dk(s){return (s.level||'')+'|'+(s.subject||'')+'|'+(s.year||'')+'|'+(s.kind||'')}
 function accSave(){if(S)ls('ufr_acc',{id:S.uid,a:ACC})}
 async function loadAcc(){if(OFF){var c=ls('ufr_acc');ACC=(c&&S&&c.id===S.uid)?c.a:null;return}
@@ -809,8 +811,8 @@ async function loadSubs(){loading($('subs'));
   if(!OFF){try{D.vid=await call('/rest/v1/videos?select=*&order=created_at.desc',{quiet:true});ls('ufr_vid',D.vid)}catch(e){D.vid=ls('ufr_vid')||[]}}else D.vid=[];
   drawSubs()}
 function ytOk(u){return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u||'')}
-var FIL={EAAF:'Économie agricole et agro forestier',ETRH:'Économie du travail et ressources humaines',MOSEF:'Modernisation statistiques et financier',MADO:'management des organisations',AES:'Administration économique et sociale',EAD:'EAD',CCF:'contrôle comptabilité financière',GCF:'gestion contrôle finance'};
-function ytSearch(mat){var fm=String(P.level||'').match(/\s+(AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/),fil=fm?FIL[fm[1]]:'',lv=String(P.level||'').replace(/\s+(AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/,''),base=String(mat||'').replace(/\s*\(.*\)\s*$/,'').trim(),d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
+var FIL={EAAF:'Économie agricole et agro forestier',ETRH:'Économie du travail et ressources humaines',MOSEF:'Modernisation statistiques et financier',MADO:'management des organisations',SEG:'sciences économiques et gestion',AES:'Administration économique et sociale',EAD:'EAD',CCF:'contrôle comptabilité financière',GCF:'gestion contrôle finance'};
+function ytSearch(mat){var fm=String(P.level||'').match(/\s+(SEG|AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/),fil=fm?FIL[fm[1]]:'',lv=String(P.level||'').replace(/\s+(SEG|AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/,''),base=String(mat||'').replace(/\s*\(.*\)\s*$/,'').trim(),d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
   [['▶ Exercices corrigés','exercices corrigés'],['▶ Cours et explications','cours explications']].forEach(function(x){var a=h('a','sm alt',x[0]);a.href='https://www.youtube.com/results?search_query='+encodeURIComponent((base+' '+lv+' '+fil+' sciences économiques et gestion '+x[1]).replace(/\s+/g,' ').trim());a.target='_blank';a.rel='noopener';a.style.textDecoration='none';d.appendChild(a)});return d}
 function vnorm(x){return String(x||'').replace(/\s*\(.*\)\s*$/,'').trim().toLowerCase()}
 function vidBtns(L,withSubj){var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
@@ -845,7 +847,7 @@ function drawSubs(){var c=$('chips');c.textContent='';c.appendChild(h('p','note'
         if(!OFF){vb2.appendChild(h('small',null,sv.length?'Chercher d’autres explications sur YouTube :':'Trouver des vidéos sur YouTube :'));vb2.appendChild(ytSearch(cs))}
         if(vb2.firstChild)w.appendChild(vb2)}}
     var k=s.subject+s.year+s.kind;
-    if(k!==key){key=k;var b=h('div','box');b.appendChild(h('b',null,ay(s.year)+(s.kind==='corrige'?' · corrigé':' · sujet')));bt=h('div');bt.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';b.appendChild(bt);w.appendChild(b)}
+    if(k!==key){key=k;var b=h('div','box');b.appendChild(h('b',null,ay(s.year)+' · '+KL(s.kind)));bt=h('div');bt.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';b.appendChild(bt);w.appendChild(b)}
     var op=ACC&&ACC.opened.indexOf(dk(s))>=0,lk2=ACC&&!accSub()&&!op&&!saved[s.file_path]&&ACC.opened.length>=FREE;
     var a=h('button','sm'+(lk2?' lock':''),(lk2?'🔒 ':'')+(n[k]>1?'Page '+(s.part||1):'Ouvrir')+(s.size_kb?' · '+fmt(s.size_kb):'')+(saved[s.file_path]?' ✓':''));
     a.onclick=function(){openFile(s.file_path,s)};bt.appendChild(a)})}
@@ -1008,7 +1010,7 @@ async function admView(){var c=$('atabs'),w=$('abody'),n=0;
   if(GRATUIT&&AT==='pay')AT='pro';loading(w);({pro:aPro,lot:aLot,subs:aSubs,ann:aAnn,cal:aCal,pay:aPay,hlp:aHlp,sta:aSta,vid:aVid,set:aSet,rev:aRev,usr:aUsr})[AT]().catch(function(){w.textContent='Impossible de charger cette partie.'})}
 async function aPro(){var R=await call('/rest/v1/submissions?select=*&status=eq.pending&order=created_at.asc'),w=$('abody');w.textContent='';
   if(!R.length)w.appendChild(h('div','box','Aucun sujet en attente.'));
-  R.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.subject)+'</b><small>'+esc(r.level)+' · '+ay(r.year)+' · '+(r.kind==='corrige'?'corrigé':'sujet')+' · '+esc(r.author_name)+' · '+r.file_paths.length+' fichier(s) · '+fd(r.created_at)+'</small>';
+  R.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.subject)+'</b><small>'+esc(r.level)+' · '+ay(r.year)+' · '+KL(r.kind)+' · '+esc(r.author_name)+' · '+r.file_paths.length+' fichier(s) · '+fd(r.created_at)+'</small>';
     var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
     r.file_paths.forEach(function(p,i){var v=h('button','sm','Voir '+(i+1)+(r.sizes&&r.sizes[i]?' · '+fmt(r.sizes[i]):''));v.onclick=function(){openFile(p)};d.appendChild(v)});
     var ok=h('button','sm','Publier');ok.onclick=async function(){try{await call('/rest/v1/rpc/approve_submission',{m:'POST',b:{sid:r.id}});toast('Publié.');admView()}catch(x){toast(msg(x))}};
@@ -1021,7 +1023,7 @@ function rows(id,R,txt,del,edit){var w=$(id);w.textContent='';if(!R.length)w.app
     var d=h('button','sm','Retirer');d.onclick=async function(){if(!confirm('Retirer cet élément ?'))return;try{await del(r);toast('Retiré.');admView()}catch(x){toast(msg(x))}};
     k.appendChild(d);b.appendChild(s);b.appendChild(k);w.appendChild(b)})}
 async function aLot(){var w=$('abody');
-  w.innerHTML='<form id="fl2"><label>Niveau</label><select id="l1">'+LO+'</select><label>Année de fin (2024 pour 2023-2024)</label><input id="l2" type="number" min="2000" max="2100" required><label>Type</label><select id="l3"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option></select><label>Fichiers : un par matière, le nom du fichier devient la matière</label><input id="l4" type="file" accept="application/pdf,image/*" multiple required><div id="lp"></div><button class="btn full">Importer <span>↗</span></button></form>';
+  w.innerHTML='<form id="fl2"><label>Niveau</label><select id="l1">'+LO+'</select><label>Année de fin (2024 pour 2023-2024)</label><input id="l2" type="number" min="2000" max="2100" required><label>Type</label><select id="l3"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option></select><label>Fichiers : un par matière, le nom du fichier devient la matière</label><input id="l4" type="file" accept="application/pdf,image/*" multiple required><div id="lp"></div><button class="btn full">Importer <span>↗</span></button></form>';
   $('l4').onchange=function(){var lp=$('lp');lp.textContent='';if(this.files.length)lp.appendChild(h('p','note','Vérifie la matière de chaque fichier :'));
     Array.prototype.forEach.call(this.files,function(f){var i=h('input');i.value=f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim();i.style.marginTop='8px';lp.appendChild(i)})};
   $('fl2').onsubmit=async function(e){e.preventDefault();var F=Array.prototype.slice.call($('l4').files),I=$('lp').querySelectorAll('input'),n=0;if(!F.length)return;
@@ -1030,14 +1032,14 @@ async function aLot(){var w=$('abody');
         await call('/rest/v1/subjects',{m:'POST',prefer:'return=minimal',b:{level:$('l1').value,subject:m,year:+$('l2').value,kind:$('l3').value,file_path:path,part:1,size_kb:Math.round(f.size/1024)}});n++}
       toast(n+' sujet(s) importé(s).');AT='subs';admView()}catch(x){toast(msg(x)+' ('+n+' importé(s) avant l’erreur)')}}}
 async function aSubs(){var R=await call('/rest/v1/subjects?select=*&order=level.asc,subject.asc,year.desc'),w=$('abody');
-  w.innerHTML='<form id="f1"><label>Niveau</label><select id="x1">'+LO+'</select><label>Matière</label><input id="x2" required><label>Année de fin (2024 pour 2023-2024)</label><input id="x3" type="number" min="2000" max="2100" required><label>Type</label><select id="x4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option></select><label>Fichiers (PDF ou photos, plusieurs pages possibles)</label><input id="x5" type="file" accept="application/pdf,image/*" multiple required><button class="btn full">Ajouter <span>↗</span></button></form><h3>Déjà en ligne</h3><div id="lst"></div>';
+  w.innerHTML='<form id="f1"><label>Niveau</label><select id="x1">'+LO+'</select><label>Matière</label><input id="x2" required><label>Année de fin (2024 pour 2023-2024)</label><input id="x3" type="number" min="2000" max="2100" required><label>Type</label><select id="x4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option></select><label>Fichiers (PDF ou photos, plusieurs pages possibles)</label><input id="x5" type="file" accept="application/pdf,image/*" multiple required><button class="btn full">Ajouter <span>↗</span></button></form><h3>Déjà en ligne</h3><div id="lst"></div>';
   $('f1').onsubmit=async function(e){e.preventDefault();var F=Array.prototype.slice.call($('x5').files);if(!F.length)return;
     try{for(var i=0;i<F.length;i++){var f=F[i],ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,''),path=sl($('x1').value)+'/'+(sl($('x2').value)||'matiere')+'/'+$('x3').value+'-'+$('x4').value+'-p'+(i+1)+'-'+Date.now()+'.'+ext;
         toast('Envoi '+(i+1)+' sur '+F.length+'…');await call('/storage/v1/object/sujets/'+path,{m:'POST',raw:f,ct:f.type||'application/octet-stream'});
         await call('/rest/v1/subjects',{m:'POST',prefer:'return=minimal',b:{level:$('x1').value,subject:$('x2').value.trim(),year:+$('x3').value,kind:$('x4').value,file_path:path,part:i+1,size_kb:Math.round(f.size/1024)}})}
       toast('Sujet ajouté.');admView()}catch(x){toast(msg(x))}};
   function drawS(){ALV=$('x1').value;if(!R.some(function(r){return r.level===ALV})){var l=$('lst');l.textContent='';l.appendChild(h('div','box','Aucun fichier en ligne pour ce niveau.'));return}
-  rows('lst',R.filter(function(r){return r.level===ALV}),function(r){return '<b>'+esc(r.subject)+'</b><small>'+esc(r.level)+' · '+ay(r.year)+' · '+(r.kind==='corrige'?'corrigé':'sujet')+' · page '+(r.part||1)+'</small>'},
+  rows('lst',R.filter(function(r){return r.level===ALV}),function(r){return '<b>'+esc(r.subject)+'</b><small>'+esc(r.level)+' · '+ay(r.year)+' · '+KL(r.kind)+' · page '+(r.part||1)+'</small>'},
     async function(r){await call('/rest/v1/subjects?id=eq.'+r.id,{m:'DELETE'});try{await call('/storage/v1/object/sujets/'+r.file_path,{m:'DELETE'})}catch(e){}},
     function(r){var m=prompt('Matière',r.subject);if(m===null)return false;var y=prompt('Année de fin (2024 pour 2023-2024)',r.year);if(y===null)return false;return call('/rest/v1/subjects?id=eq.'+r.id,{m:'PATCH',prefer:'return=minimal',b:{subject:m.trim(),year:+y}})})}
   if(ALV)$('x1').value=ALV;if(!$('x1').value)$('x1').selectedIndex=0;$('x1').onchange=drawS;drawS()}
@@ -1125,6 +1127,10 @@ window.addEventListener('appinstalled',function(){$('inst').hidden=true});
 async function shareApp(){var url=location.origin+'/',txt='Découvre l’application UFR SEG sujets : anciens sujets d’examens, annonces, calendrier des examens et cours de renforcement. ';
   if(navigator.share){try{await navigator.share({title:'UFR SEG sujets',text:txt,url:url})}catch(e){}return}
   try{await navigator.clipboard.writeText(txt+url);toast('Lien copié. Colle-le dans WhatsApp ou un message.')}catch(e){window.open('https://wa.me/?text='+encodeURIComponent(txt+url),'_blank')}}
+function thLab(){var t=ls('ufr_theme');return t==='dark'?'Apparence : sombre':t==='light'?'Apparence : clair':'Apparence : automatique'}
+function thDraw(){$('thm').textContent=thLab();$('thm2').textContent=thLab()}
+function thCycle(e){if(e&&e.preventDefault)e.preventDefault();var t=ls('ufr_theme'),n=t==='dark'?'light':t==='light'?null:'dark';ls('ufr_theme',n);if(n)document.documentElement.setAttribute('data-theme',n);else document.documentElement.removeAttribute('data-theme');thDraw();toast(thLab())}
+$('thm').onclick=thCycle;$('thm2').onclick=thCycle;thDraw();
 $('shr').onclick=function(e){e.preventDefault();shareApp()};$('shr2').onclick=shareApp;
 $('inst').onclick=function(e){e.preventDefault();if(dip){dip.prompt();dip=null;$('inst').hidden=true}else toast('Touche Partager, puis « Sur l’écran d’accueil ».')};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!window.navigator.standalone)$('inst').hidden=false;
