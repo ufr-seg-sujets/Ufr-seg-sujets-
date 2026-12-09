@@ -243,6 +243,7 @@ h1{animation:up .9s .1s backwards}
 .sw{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -2px}
 .sw::-webkit-scrollbar{display:none}
 .pn{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 2px;box-sizing:border-box}
+#gd{position:fixed;inset:0;z-index:8200;background:rgba(5,15,46,.85);display:flex;align-items:flex-end;backdrop-filter:blur(3px)}#gd .ob ol{margin:6px 0 14px;padding-left:22px}#gd .ob li{display:list-item;margin:7px 0}#gd .ob h4{margin:16px 0 4px}
 #wel{position:fixed;inset:0;z-index:8100;background:rgba(5,15,46,.85);display:flex;align-items:flex-end;backdrop-filter:blur(3px)}
 #wel .ob ul{list-style:none;padding:0;margin:10px 0}#wel .ob li{display:flex;gap:12px;margin:10px 0;align-items:flex-start}#wel .ob li i{font-style:normal;font-size:22px}#wel .ob li span{display:block;font-size:14px;opacity:.8}
 .priv{max-height:190px;overflow:auto;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:4px 14px;font-size:14px;line-height:1.5}.priv p{margin:10px 0}
@@ -323,7 +324,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <button class="burger" id="bg" aria-label="Menu">☰</button>
       <nav class="menu" id="mn">
       <a href="#services">Services</a><a href="#avis">Avis</a><a href="#objectif">Notre objectif</a><a href="#" data-auth>Espace étudiant</a>
-    <a href="#" id="thm">Apparence</a><a href="#" id="shr">Partager l’application</a><a href="#" id="inst" hidden>Installer l’application</a></nav>
+    <a href="#" id="gdl">Comment installer l’application</a><a href="#" id="thm">Apparence</a><a href="#" id="shr">Partager l’application</a><a href="#" id="inst" hidden>Installer l’application</a></nav>
     </div>
     <div class="in">
       <h1>Toute l’<em>UFR SEG</em> dans ta poche<em>.</em></h1>
@@ -484,7 +485,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <button class="btn full" type="submit">Enregistrer <span>↗</span></button>
     </form>
     <div id="brw" hidden><h3>Ta filière</h3><p class="note">Ton compte a été créé avant les filières. Choisis la tienne pour voir les sujets qui te concernent.</p><select id="br"></select><button class="btn full" id="brb" type="button" style="margin-top:12px">Enregistrer ma filière <span>↗</span></button></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="sm" id="thm2" type="button">Apparence</button><button class="sm" id="shr2" type="button">Partager l’application</button><button class="sm" id="privb" type="button">Clause de confidentialité</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="sm" id="gdb" type="button">Installer l’application</button><button class="sm" id="thm2" type="button">Apparence</button><button class="sm" id="shr2" type="button">Partager l’application</button><button class="sm" id="privb" type="button">Clause de confidentialité</button></div>
     <h3>Mot de passe</h3>
     <form id="fp">
       <label for="np2">Nouveau mot de passe (8 caractères minimum)</label><div class="pw"><input id="np2" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="np2">Voir</button></div>
@@ -600,6 +601,17 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
   <label class="chk" id="welck"><input type="checkbox" id="welok"><span>J’ai lu et j’accepte la clause de confidentialité.</span></label>
   <button class="btn full" id="welgo" type="button" disabled>Commencer <span>↗</span></button>
   <button class="lnk" id="welx" type="button" hidden>Fermer</button>
+</div></div>
+<div id="gd" hidden><div class="ob">
+  <h3>Installer l’application</h3>
+  <p class="note">Une fois installée, l’application apparaît dans le menu de ton téléphone, comme WhatsApp, et s’ouvre sans barre de navigateur.</p>
+  <button class="btn full" id="gdgo" type="button" hidden>Installer maintenant <span>↗</span></button>
+  <h4>📱 Téléphone Android (Chrome)</h4>
+  <ol><li>Ouvre le site dans <b>Chrome</b>.</li><li>Touche les <b>trois points ⋮</b> en haut à droite.</li><li>Touche <b>« Installer l’application »</b> (ou « Ajouter à l’écran d’accueil »).</li><li>Touche <b>Installer</b>. L’icône apparaît dans ton menu.</li></ol>
+  <h4>🍎 iPhone (Safari)</h4>
+  <ol><li>Ouvre le site dans <b>Safari</b> (pas Chrome).</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Fais défiler et touche <b>« Sur l’écran d’accueil »</b>.</li><li>Touche <b>Ajouter</b>.</li></ol>
+  <p class="note">Si tu ne vois pas l’option, vérifie que tu utilises bien Chrome (Android) ou Safari (iPhone), puis recharge la page.</p>
+  <button class="btn full" id="gdx" type="button">Fermer</button>
 </div></div>
 <div id="onb" hidden><div class="ob">
   <h3>Autorisations</h3>
@@ -1132,6 +1144,9 @@ function thDraw(){$('thm').textContent=thLab();$('thm2').textContent=thLab()}
 function thCycle(e){if(e&&e.preventDefault)e.preventDefault();var t=ls('ufr_theme'),n=t==='dark'?'light':t==='light'?null:'dark';ls('ufr_theme',n);if(n)document.documentElement.setAttribute('data-theme',n);else document.documentElement.removeAttribute('data-theme');thDraw();toast(thLab())}
 $('thm').onclick=thCycle;$('thm2').onclick=thCycle;thDraw();
 $('shr').onclick=function(e){e.preventDefault();shareApp()};$('shr2').onclick=shareApp;
+function gdOpen(e){if(e&&e.preventDefault)e.preventDefault();$('gdgo').hidden=!dip;$('gd').hidden=false;try{$('gd').querySelector('.ob').scrollTop=0}catch(x){}}
+$('gdl').onclick=gdOpen;$('gdb').onclick=gdOpen;$('gdx').onclick=function(){$('gd').hidden=true};
+$('gdgo').onclick=function(){if(dip){dip.prompt();dip=null;$('inst').hidden=true}$('gd').hidden=true};
 $('inst').onclick=function(e){e.preventDefault();if(dip){dip.prompt();dip=null;$('inst').hidden=true}else toast('Touche Partager, puis « Sur l’écran d’accueil ».')};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!window.navigator.standalone)$('inst').hidden=false;
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
