@@ -243,6 +243,7 @@ h1{animation:up .9s .1s backwards}
 .sw{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -2px}
 .sw::-webkit-scrollbar{display:none}
 .pn{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 2px;box-sizing:border-box}
+#tv{position:fixed;inset:0;z-index:8300;background:rgba(5,15,46,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}#tv video{max-width:100%;max-height:78vh;border-radius:14px;background:#000}
 #gd{position:fixed;inset:0;z-index:8200;background:rgba(5,15,46,.85);display:flex;align-items:flex-end;backdrop-filter:blur(3px)}#gd .ob ol{margin:6px 0 14px;padding-left:22px}#gd .ob li{display:list-item;margin:7px 0}#gd .ob h4{margin:16px 0 4px}
 #wel{position:fixed;inset:0;z-index:8100;background:rgba(5,15,46,.85);display:flex;align-items:flex-end;backdrop-filter:blur(3px)}
 #wel .ob ul{list-style:none;padding:0;margin:10px 0}#wel .ob li{display:flex;gap:12px;margin:10px 0;align-items:flex-start}#wel .ob li i{font-style:normal;font-size:22px}#wel .ob li span{display:block;font-size:14px;opacity:.8}
@@ -324,7 +325,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <button class="burger" id="bg" aria-label="Menu">☰</button>
       <nav class="menu" id="mn">
       <a href="#services">Services</a><a href="#avis">Avis</a><a href="#objectif">Notre objectif</a><a href="#" data-auth>Espace étudiant</a>
-    <a href="#" id="gdl">Comment installer l’application</a><a href="#" id="thm">Apparence</a><a href="#" id="shr">Partager l’application</a><a href="#" id="inst" hidden>Installer l’application</a></nav>
+    <a href="#" id="tvl">Tutoriel vidéo : s’inscrire et se connecter</a><a href="#" id="gdl">Comment installer l’application</a><a href="#" id="thm">Apparence</a><a href="#" id="shr">Partager l’application</a><a href="#" id="inst" hidden>Installer l’application</a></nav>
     </div>
     <div class="in">
       <h1>Toute l’<em>UFR SEG</em> dans ta poche<em>.</em></h1>
@@ -387,6 +388,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
 <div class="app" id="auth" hidden><div class="wrap">
   <div class="top"><span class="logo"><i>SEG</i>sujets</span><button class="sm" data-close>Fermer</button></div>
   <h2>Espace étudiant<span>.</span></h2>
+  <button type="button" class="lnk" id="tva" style="margin:0 0 10px">▶ Voir le tutoriel vidéo (inscription et connexion)</button>
   <div class="tabs" id="tb"><button id="tl" class="on">Connexion</button><button id="ts">Inscription</button></div>
   <form id="fl">
     <label for="le">Email ou numéro de téléphone</label><input id="le" type="text" inputmode="email" autocapitalize="none" autocomplete="username" placeholder="ton.adresse@gmail.com ou 07 00 00 00 00" required>
@@ -602,6 +604,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
   <button class="btn full" id="welgo" type="button" disabled>Commencer <span>↗</span></button>
   <button class="lnk" id="welx" type="button" hidden>Fermer</button>
 </div></div>
+<div id="tv" hidden><video id="tvv" controls playsinline preload="none"></video><button class="btn" id="tvx" type="button">Fermer</button></div>
 <div id="gd" hidden><div class="ob">
   <h3>Installer l’application</h3>
   <p class="note">Une fois installée, l’application apparaît dans le menu de ton téléphone, comme WhatsApp, et s’ouvre sans barre de navigateur.</p>
@@ -888,7 +891,7 @@ function dayDiff(d){var t=new Date();t.setHours(0,0,0,0);return Math.round((new 
 function when(n){return n<=0?'aujourd’hui':n===1?'demain':'dans '+n+' jours'}
 var SR={nk:{}};
 function ntf(it,T,tx){var nf=!SR.nk[it.k];if(addNews(it)&&nf)T.push(tx);SR.nk[it.k]=1}
-function remind(){var out=[];exams().forEach(function(x){var n=dayDiff(x.exam_date);if([0,1,3,7].indexOf(n)>=0){var tx='Composition de '+x.title+' '+when(n);ntf({k:'rap-'+x.id+'-'+n,t:'rap',x:tx},out,tx)}});return out}
+function remind(){var out=[];exams().forEach(function(x){var n=dayDiff(x.exam_date);if([0,1,3,7].indexOf(n)>=0){var tx='Évaluation : '+x.title+' '+when(n);ntf({k:'rap-'+x.id+'-'+n,t:'rap',x:tx},out,tx)}});return out}
 async function readState(){try{var r=await (await caches.open('ufr-state')).match('state');return r?await r.json():null}catch(e){return null}}
 async function saveState(){try{if(!window.caches||!S||!P)return;var old=(await readState())||{},nk=Object.assign({},old.nk,SR.nk),ks=Object.keys(nk);if(ks.length>300){ks.slice(0,150).forEach(function(k){delete nk[k]})}
   await (await caches.open('ufr-state')).put('state',new Response(JSON.stringify({t:S.t,r:S.r,exp:S.exp,uid:S.uid,lv:P.level,seen:ls('ufr_seen')||{},exams:(ls('ufr_exams')||{}).l||[],nk:nk})))}catch(e){}}
@@ -1144,6 +1147,9 @@ function thDraw(){$('thm').textContent=thLab();$('thm2').textContent=thLab()}
 function thCycle(e){if(e&&e.preventDefault)e.preventDefault();var t=ls('ufr_theme'),n=t==='dark'?'light':t==='light'?null:'dark';ls('ufr_theme',n);if(n)document.documentElement.setAttribute('data-theme',n);else document.documentElement.removeAttribute('data-theme');thDraw();toast(thLab())}
 $('thm').onclick=thCycle;$('thm2').onclick=thCycle;thDraw();
 $('shr').onclick=function(e){e.preventDefault();shareApp()};$('shr2').onclick=shareApp;
+function tvOpen(e){if(e&&e.preventDefault)e.preventDefault();var v=$('tvv');if(!v.getAttribute('src'))v.src='tuto-inscription-connexion.mp4';$('tv').hidden=false;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}}
+function tvClose(){var v=$('tvv');try{v.pause()}catch(x){}$('tv').hidden=true}
+$('tvl').onclick=tvOpen;$('tva').onclick=tvOpen;$('tvx').onclick=tvClose;
 function gdOpen(e){if(e&&e.preventDefault)e.preventDefault();$('gdgo').hidden=!dip;$('gd').hidden=false;try{$('gd').querySelector('.ob').scrollTop=0}catch(x){}}
 $('gdl').onclick=gdOpen;$('gdb').onclick=gdOpen;$('gdx').onclick=function(){$('gd').hidden=true};
 $('gdgo').onclick=function(){if(dip){dip.prompt();dip=null;$('inst').hidden=true}$('gd').hidden=true};
