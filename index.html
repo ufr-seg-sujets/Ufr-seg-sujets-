@@ -200,7 +200,7 @@ h1{animation:up .9s .1s backwards}
 @keyframes flip{to{transform:rotateY(360deg)}}
 @keyframes lpop{from{opacity:0;transform:scale(.3) rotate(-14deg)}}
 @keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
-.off .sc:not([data-v="subs"]):not([data-v="info"]):not([data-v="help"]){display:none}
+.off .sc:not([data-v="subs"]):not([data-v="cours"]):not([data-v="info"]):not([data-v="help"]){display:none}
 .lock{opacity:.85}.pay-price{font-size:34px;font-weight:800;margin:6px 0}.pay-price small{font-size:15px;font-weight:600;opacity:.75}.pay-ok{border:1.5px solid #3ddc84}.pay-ul{margin:10px 0 0 18px;line-height:1.7;font-size:15px}
 .spn{position:relative;display:inline-block;width:var(--s,48px);height:var(--s,48px);flex:none}
 .spn i{position:absolute;left:50%;top:50%;width:calc(var(--s,48px)*.14);height:calc(var(--s,48px)*.14);margin:calc(var(--s,48px)*-.07) 0 0 calc(var(--s,48px)*-.07);border-radius:50%;background:#ffd21f;opacity:.12;animation:spf 1.2s linear infinite}
@@ -446,6 +446,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
     <div class="cards">
       <button class="sc c1" data-v="subs"><div><h3>Anciens sujets</h3><p>Par niveau, matière et année.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="32" height="40" rx="3" fill="#cfe2ff"/><rect x="16" y="8" width="32" height="40" rx="3" fill="#fff"/><path d="M23 18h18M23 25h18M23 32h12"/><path d="M40 52l14-14 5 5-14 14-7 2z" fill="#ffd21f"/></svg><span class="go">↗</span></button>
       <button class="sc c2" data-v="info"><div><h3>Infos de l’UFR</h3><p>Présentation, annonces, examens.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28L32 12l24 16z" fill="#fff"/><path d="M14 28v22M26 28v22M38 28v22M50 28v22"/><path d="M8 52h48"/><path d="M32 12V5"/><path d="M32 5h9l-3 3 3 3h-9" fill="#ffd21f"/></svg><span class="go">↗</span></button>
+      <button class="sc c2" data-v="cours"><div><h3>Cours</h3><p>Les cours de ton niveau, à lire et à télécharger.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="44" rx="4" fill="#fff"/><path d="M12 14a4 4 0 0 1 4-4h8v44h-8a4 4 0 0 1-4-4z" fill="#ffd21f"/><path d="M30 20h16M30 28h16M30 36h10"/></svg></button>
       <button class="sc c3" data-v="help"><div><h3>Cours de renforcement</h3><p>Contacte une personne qui t’aide dans ta matière.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="40" height="30" rx="3" fill="#fff"/><path d="M12 36l9-9 7 6 12-14"/><path d="M33 19h7v7"/><path d="M26 42v10M18 52h16"/><circle cx="50" cy="16" r="8" fill="#fff"/><path d="M47 24h6M48 28h4"/></svg><span class="go">↗</span></button>
       <button class="sc c1" data-v="avis"><div><h3>Donner mon avis</h3><p>Il sera relu avant d’être publié.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h44v30H30l-12 10V42h-8z" fill="#fff"/><path d="M32 18l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd21f"/></svg><span class="go">↗</span></button>
     <button class="sc c1" data-v="prop"><div><h3>Proposer un sujet</h3><p>Envoie un PDF ou des photos, validés avant publication.</p></div><span class="go">↗</span></button>
@@ -533,7 +534,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
 
   <div class="v" id="v_subs" hidden>
     <button class="sm" data-v="home">← Retour</button>
-    <h2>Anciens sujets<span>.</span></h2>
+    <h2 id="sbh">Anciens sujets<span>.</span></h2>
     <div class="chips" id="chips"></div><input id="sq" type="search" placeholder="Rechercher une matière ou une année" style="margin-bottom:6px"><div id="subs"></div>
   </div>
 
@@ -767,13 +768,14 @@ async function enterOn(){
   $('hi').textContent='Bonjour '+(P.full_name||'').split(' ')[0];$('admcard').hidden=P.role!=='admin';if(P.role==='admin')call('/rest/v1/submissions?select=id&status=eq.pending').then(function(r){if(r.length){AT='pro';document.querySelector('#admcard p').textContent=r.length+' sujet(s) à valider';toast(r.length+' sujet(s) proposé(s) à valider dans Administration.')}}).catch(function(){});$('lo').textContent='Déconnexion';document.querySelectorAll('[data-v="subs"] p,[data-v="avis"] p').forEach(function(x){if(x.dataset.t)x.textContent=x.dataset.t});
   var c=await call('/rest/v1/settings?select=key,value');CFG={};c.forEach(function(x){CFG[x.key]=x.value});ls('ufr_cfg',CFG);
   view('home');show('dash')}
-var TB={home:0,subs:1,info:2,help:3,me:4,news:0,prop:0,avis:0,adm:0,pay:1};
+var TB={cours:1,home:0,subs:1,info:2,help:3,me:4,news:0,prop:0,avis:0,adm:0,pay:1};
 function tabSet(n){var i=TB[n];if(i===undefined)i=0;$('tabs').querySelector('.ind').style.transform='translateX('+(i*100)+'%)';Array.prototype.forEach.call($('tabs').querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===i)})}
 document.querySelectorAll('#tabs [data-t]').forEach(function(b){b.onclick=function(){view(b.dataset.t)}});
 function stepSet(i){Array.prototype.forEach.call($('stp').children,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.firstChild.textContent=k<i?'✓':String(k+1)})}
 $('stp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.s,w=$('isw');w.scrollTo({left:i*w.clientWidth,behavior:'smooth'});stepSet(i)});
 var swT=0;$('isw').addEventListener('scroll',function(){var w=this;cancelAnimationFrame(swT);swT=requestAnimationFrame(function(){stepSet(Math.round(w.scrollLeft/Math.max(1,w.clientWidth)))})},{passive:true});
-function view(n){if(OFF&&n!=='home'&&n!=='subs'&&n!=='news'&&n!=='info'&&n!=='help'){toast('Disponible quand tu as internet.');return}
+var SM='sujets';
+function view(n){if(n==='cours'){SM='cours';n='subs'}else if(n==='subs')SM='sujets';if(OFF&&n!=='home'&&n!=='subs'&&n!=='news'&&n!=='info'&&n!=='help'){toast('Disponible quand tu as internet.');return}
   if(!S&&(n==='subs'||n==='avis')){openAuth(true);say('Crée un compte ou connecte-toi pour accéder à cette partie.');return}
   document.querySelectorAll('.v').forEach(function(x){x.hidden=x.id!=='v_'+n});$('dash').scrollTop=0;tabSet(n);
   if(n==='subs')loadSubs();if(n==='info'){$('isw').scrollLeft=0;stepSet(0);loadInfo()}if(n==='help')drawHelp().catch(function(){});if(n==='avis')loadMine();if(n==='adm')admView();if(n==='me')fillMe();if(n==='prop')loadProp();if(n==='pay')loadPay();if(n==='news')drawNews();if(n==='home'){drawNext();drawBell()}}
@@ -843,16 +845,17 @@ function drawAcc(c){if(GRATUIT||!ACC)return;var ab=h('div','box'),full=accSub();
     var pb=h('button','btn full','S’abonner · '+PRICE+' F / an');pb.type='button';pb.style.marginTop='12px';pb.onclick=function(){view('pay')};ab.appendChild(pb)}
   c.appendChild(ab)}
 function drawSubs(){var c=$('chips');c.textContent='';c.appendChild(h('p','note','Niveau : '+P.level));drawAcc(c);
-  var all=(D.subs||[]).filter(function(s){return lvm(s.level,P.level)}),un=all.filter(function(s){return !saved[s.file_path]});
+  $('sbh').innerHTML=(SM==='cours'?'Cours':'Anciens sujets')+'<span>.</span>';$('sq').placeholder=SM==='cours'?'Rechercher un cours':'Rechercher une matière ou une année';
+  var all=(D.subs||[]).filter(function(s){return lvm(s.level,P.level)&&(SM==='cours'?s.kind==='cours':s.kind!=='cours')}),un=all.filter(function(s){return !saved[s.file_path]});
   if(!OFF&&un.length){var sum=un.reduce(function(t,s){return t+(s.size_kb||0)},0),lk=ACC&&!accSub(),sb=h('button','btn full alt',(lk?'🔒 ':'')+'Tout enregistrer pour lire sans internet'+(sum?' ('+fmt(sum)+')':''));sb.type='button';sb.onclick=function(){if(lk)view('pay');else saveAll(all)};c.appendChild(sb)}
   var q=($('sq').value||'').toLowerCase(),w=$('subs');w.textContent='';
   var V=OFF?[]:(D.vid||[]).filter(function(v){return ytOk(v.url)&&lvm(v.level,P.level)});
   var heads={};all.forEach(function(s){heads[vnorm(s.subject)]=1});
   var loose=V.filter(function(v){return !v.subject||!heads[vnorm(v.subject)]});
-  if(!q&&loose.length){var vb=h('div','box');vb.appendChild(h('b',null,'▶ Vidéos pour t’aider'));vb.appendChild(h('small',null,'Explications et exercices sur YouTube (gratuit).'));vb.appendChild(vidBtns(loose,true));w.appendChild(vb)}
+  if(!q&&loose.length&&SM!=='cours'){var vb=h('div','box');vb.appendChild(h('b',null,'▶ Vidéos pour t’aider'));vb.appendChild(h('small',null,'Explications et exercices sur YouTube (gratuit).'));vb.appendChild(vidBtns(loose,true));w.appendChild(vb)}
   var shown={};
   var l=all.filter(function(s){return (!OFF||saved[s.file_path])&&(!q||(s.subject+' '+ay(s.year)+' '+s.year).toLowerCase().indexOf(q)>=0)});
-  if(!l.length){w.appendChild(h('div','box',q?'Aucun résultat.':OFF?'Aucun fichier enregistré sur ce téléphone.':'Aucun sujet pour ce niveau pour l’instant.'));return}
+  if(!l.length){w.appendChild(h('div','box',q?'Aucun résultat.':OFF?'Aucun fichier enregistré sur ce téléphone.':(SM==='cours'?'Aucun cours pour ce niveau pour l’instant.':'Aucun sujet pour ce niveau pour l’instant.')));return}
   l.sort(function(a,b){return a.subject<b.subject?-1:a.subject>b.subject?1:(b.year-a.year)||(a.kind<b.kind?-1:a.kind>b.kind?1:0)||((a.part||1)-(b.part||1))});
   var n={};l.forEach(function(s){var k=s.subject+s.year+s.kind;n[k]=(n[k]||0)+1});
   var cs='',key='',bt;
@@ -947,9 +950,18 @@ function annCard(x){var c=h('article','an'),hd=h('div','ah'),tx=h('div'),t=h('h4
   var b=h('div','ab',x.body||'');c.appendChild(b);
   if((x.body||'').length>200){b.classList.add('cl');var m=h('button','mr','Lire la suite');m.type='button';m.onclick=function(){var o=b.classList.toggle('cl');m.textContent=o?'Lire la suite':'Réduire'};c.appendChild(m)}
   return c}
+function icsTxt(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsDown(L){var z=function(n){return String(n).padStart(2,'0')},o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UFR SEG sujets//FR','CALSCALE:GREGORIAN'];
+  L.forEach(function(x){var d=String(x.exam_date).replace(/-/g,''),m=String(x.note||'').match(/(\d{1,2})H-(\d{1,2})H/i),a=m?+m[1]:8,b=m?+m[2]:10;
+    o.push('BEGIN:VEVENT','UID:ufr-'+x.id+'@ufr-seg-sujets','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART:'+d+'T'+z(a)+'0000','DTEND:'+d+'T'+z(b)+'0000','SUMMARY:'+icsTxt('Évaluation : '+x.title),'DESCRIPTION:'+icsTxt(x.note||'UFR SEG sujets'));
+    [['-P3D','Dans 3 jours'],['-P1D','Demain'],['-PT1H','Dans 1 heure']].forEach(function(t){o.push('BEGIN:VALARM','TRIGGER:'+t[0],'ACTION:DISPLAY','DESCRIPTION:'+icsTxt(t[1]+' : '+x.title),'END:VALARM')});
+    o.push('END:VEVENT')});
+  o.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='examens-ufr-seg.ics';document.body.appendChild(a);a.click();a.remove();
+  toast('Ouvre le fichier téléchargé pour l’ajouter à ton calendrier. Le téléphone te rappellera 3 jours avant, la veille et 1 h avant.')}
 function examCard(x){var n=dayDiff(x.exam_date),dt=new Date(x.exam_date+'T00:00:00'),c=h('article','ex'+(n<0?' past':'')),d=h('div','xd'),m=h('div','xm');
   d.appendChild(h('b',null,String(dt.getDate())));d.appendChild(h('span',null,dt.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')));
   m.appendChild(h('h4',null,x.title));if(x.note)m.appendChild(h('p',null,x.note));
+  if(n>=0){var rb=h('button','sm alt','⏰ Rappel sur mon téléphone');rb.type='button';rb.style.marginTop='8px';rb.onclick=function(){icsDown([x])};m.appendChild(rb)}
   c.appendChild(d);c.appendChild(m);c.appendChild(h('span','xc',n<0?'Terminé':n===0?'Aujourd’hui':n===1?'Demain':'Dans '+n+' j'));return c}
 var lastInfo=0;
 async function fetchInfo(){var A=await call('/rest/v1/announcements?select=*&order=created_at.desc&limit=20',{quiet:true}),C=await call('/rest/v1/exam_calendar?select=*&order=exam_date.asc',{quiet:true}),m=C.filter(function(x){return lvm(x.level,P.level)});
@@ -960,6 +972,7 @@ function drawInfoData(A,m,t){var a=$('ann'),c=$('cal');a.textContent='';c.textCo
   if(!A.length)a.appendChild(h('div','box','Aucune annonce pour le moment.'));
   A.forEach(function(x){a.appendChild(annCard(x))});
   if(!m.length)c.appendChild(h('div','box','Aucune date d’examen pour ton niveau pour l’instant.'));
+  var up=m.filter(function(x){return dayDiff(x.exam_date)>=0});if(up.length){var ab=h('button','btn full alt','⏰ Tout ajouter à l’alarme de mon téléphone');ab.type='button';ab.onclick=function(){icsDown(up)};c.appendChild(ab)}
   m.forEach(function(x){c.appendChild(examCard(x))})}
 async function loadInfo(){var k=ls('ufr_info'),ok=k&&S&&k.uid===S.uid&&k.lv===P.level;
   if(!OFF){try{var r=await fetchInfo();drawInfoData(r.A,r.m);return}catch(x){}}
@@ -1118,13 +1131,15 @@ async function aRev(){var R=await call('/rest/v1/reviews?select=*&order=created_
     b.appendChild(d);w.appendChild(b)})}
 function csv(R){var q=function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'},t='Nom,Email,Téléphone,Niveau,Rôle,Inscription\n'+R.map(function(r){return [r.full_name,r.email,r.phone,r.level,r.role,fd(r.created_at)].map(q).join(',')}).join('\n'),a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='inscrits.csv';a.click()}
-async function aUsr(){var R=await call('/rest/v1/rpc/admin_list_users',{m:'POST',b:{}}),w=$('abody');w.textContent='';
-  try{var UC=await call('/rest/v1/rpc/admin_unconfirmed',{m:'POST',b:{}});if(Array.isArray(UC)&&UC.length)R=R.filter(function(r){return UC.indexOf(r.id)<0})}catch(e){}
-  var f=h('input');f.type='search';f.placeholder='Chercher par nom, email, niveau';f.style.marginBottom='10px';w.appendChild(f);
+function nrm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+async function aUsr(){var R=await call('/rest/v1/rpc/admin_list_users',{m:'POST',b:{}}),w=$('abody'),UCS={};w.textContent='';
+  try{var UC=await call('/rest/v1/rpc/admin_unconfirmed',{m:'POST',b:{}});if(Array.isArray(UC))UC.forEach(function(i){UCS[i]=1})}catch(e){}
+  var RA=R;R=RA.filter(function(r){return !UCS[r.id]});
+  var f=h('input');f.type='search';f.placeholder='🔍 Chercher une personne par nom (ou email, numéro, niveau)';f.style.marginBottom='10px';f.setAttribute('autocomplete','off');w.appendChild(f);
   var ex=h('button','sm','Exporter en CSV');ex.onclick=function(){csv(R)};w.appendChild(ex);var L=h('div');w.appendChild(L);
-  function draw(){L.textContent='';var q=f.value.toLowerCase(),M=R.filter(function(r){return (r.full_name+' '+r.email+' '+r.level+' '+r.phone).toLowerCase().indexOf(q)>=0});
-    L.appendChild(h('p','note',M.length+' inscrit(s)'));
-    M.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.full_name)+'</b><small>'+esc(r.email)+' · '+esc(r.phone||'')+' · '+esc(r.level||'')+' · '+fd(r.created_at)+(r.role==='admin'?' · administrateur':'')+'</small>';
+  function draw(){L.textContent='';var qs=nrm(f.value).split(/\s+/).filter(Boolean),src=qs.length?RA:R,M=src.filter(function(r){var t=nrm(r.full_name+' '+r.email+' '+r.level+' '+r.phone);return qs.every(function(w2){return t.indexOf(w2)>=0})});
+    L.appendChild(h('p','note',qs.length?(M.length?M.length+' résultat(s) : cette personne est inscrite.':'Aucun inscrit trouvé à ce nom.'):R.length+' inscrit(s)'));
+    M.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.full_name)+'</b><small>'+esc(r.email)+' · '+esc(r.phone||'')+' · '+esc(r.level||'')+' · '+fd(r.created_at)+(r.role==='admin'?' · administrateur':'')+(UCS[r.id]?' · ⚠ email pas encore confirmé':'')+'</small>';
       if(r.id!==S.uid){var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center';
         if(r.role!=='admin'){var sel=h('select');sel.style.cssText='width:auto;padding:10px 14px';sel.innerHTML=(LV.indexOf(r.level)<0?'<option>'+esc(r.level)+'</option>':'')+LX;sel.value=r.level;
           sel.onchange=async function(){try{await call('/rest/v1/profiles?id=eq.'+r.id,{m:'PATCH',prefer:'return=minimal',b:{level:sel.value}});r.level=sel.value;toast('Niveau modifié.')}catch(x){toast(msg(x));aUsr()}};d.appendChild(sel)}
