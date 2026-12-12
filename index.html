@@ -961,7 +961,6 @@ function icsDown(L){var z=function(n){return String(n).padStart(2,'0')},o=['BEGI
 function examCard(x){var n=dayDiff(x.exam_date),dt=new Date(x.exam_date+'T00:00:00'),c=h('article','ex'+(n<0?' past':'')),d=h('div','xd'),m=h('div','xm');
   d.appendChild(h('b',null,String(dt.getDate())));d.appendChild(h('span',null,dt.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')));
   m.appendChild(h('h4',null,x.title));if(x.note)m.appendChild(h('p',null,x.note));
-  if(n>=0){var rb=h('button','sm alt','⏰ Rappel sur mon téléphone');rb.type='button';rb.style.marginTop='8px';rb.onclick=function(){icsDown([x])};m.appendChild(rb)}
   c.appendChild(d);c.appendChild(m);c.appendChild(h('span','xc',n<0?'Terminé':n===0?'Aujourd’hui':n===1?'Demain':'Dans '+n+' j'));return c}
 var lastInfo=0;
 async function fetchInfo(){var A=await call('/rest/v1/announcements?select=*&order=created_at.desc&limit=20',{quiet:true}),C=await call('/rest/v1/exam_calendar?select=*&order=exam_date.asc',{quiet:true}),m=C.filter(function(x){return lvm(x.level,P.level)});
@@ -972,7 +971,6 @@ function drawInfoData(A,m,t){var a=$('ann'),c=$('cal');a.textContent='';c.textCo
   if(!A.length)a.appendChild(h('div','box','Aucune annonce pour le moment.'));
   A.forEach(function(x){a.appendChild(annCard(x))});
   if(!m.length)c.appendChild(h('div','box','Aucune date d’examen pour ton niveau pour l’instant.'));
-  var up=m.filter(function(x){return dayDiff(x.exam_date)>=0});if(up.length){var ab=h('button','btn full alt','⏰ Tout ajouter à l’alarme de mon téléphone');ab.type='button';ab.onclick=function(){icsDown(up)};c.appendChild(ab)}
   m.forEach(function(x){c.appendChild(examCard(x))})}
 async function loadInfo(){var k=ls('ufr_info'),ok=k&&S&&k.uid===S.uid&&k.lv===P.level;
   if(!OFF){try{var r=await fetchInfo();drawInfoData(r.A,r.m);return}catch(x){}}
