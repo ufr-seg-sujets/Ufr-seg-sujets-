@@ -764,7 +764,7 @@ async function enter(){
 window.addEventListener('online',function(){if(OFF){toast('Connexion rétablie.');setTimeout(function(){location.reload()},800)}else if(S&&P)checkNews()});
 async function enterOn(){
   var p=await call('/rest/v1/profiles?select=full_name,phone,level,role&id=eq.'+S.uid);
-  P=p[0]||{full_name:'',level:'Licence 1'};lvl=P.level||'Licence 1';ls('ufr_p',{id:S.uid,p:P});
+  P=p[0]||{full_name:'',level:'Licence 1'};lvl=P.level||'Licence 1';ls('ufr_p',{id:S.uid,p:P});ping();loadLA().then(function(){if(LA.some(function(x){return x.status==='invited'}))toast('Tu as un message de l’administration sur la page d’accueil.');if(!$('v_home').hidden)drawNext(1)});
   $('hi').textContent='Bonjour '+(P.full_name||'').split(' ')[0];$('admcard').hidden=P.role!=='admin';if(P.role==='admin')call('/rest/v1/submissions?select=id&status=eq.pending').then(function(r){if(r.length){AT='pro';document.querySelector('#admcard p').textContent=r.length+' sujet(s) à valider';toast(r.length+' sujet(s) proposé(s) à valider dans Administration.')}}).catch(function(){});$('lo').textContent='Déconnexion';document.querySelectorAll('[data-v="subs"] p,[data-v="avis"] p').forEach(function(x){if(x.dataset.t)x.textContent=x.dataset.t});
   var c=await call('/rest/v1/settings?select=key,value');CFG={};c.forEach(function(x){CFG[x.key]=x.value});ls('ufr_cfg',CFG);
   view('home');show('dash')}
@@ -774,7 +774,11 @@ document.querySelectorAll('#tabs [data-t]').forEach(function(b){b.onclick=functi
 function stepSet(i){Array.prototype.forEach.call($('stp').children,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.firstChild.textContent=k<i?'✓':String(k+1)})}
 $('stp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.s,w=$('isw');w.scrollTo({left:i*w.clientWidth,behavior:'smooth'});stepSet(i)});
 var swT=0;$('isw').addEventListener('scroll',function(){var w=this;cancelAnimationFrame(swT);swT=requestAnimationFrame(function(){stepSet(Math.round(w.scrollLeft/Math.max(1,w.clientWidth)))})},{passive:true});
-var SM='sujets';
+var SM='sujets',LA=[],VL=null;
+function xlv(){return LA.filter(function(a){return a.status==='active'}).map(function(a){return a.level})}
+function viewLv(){return(VL&&xlv().indexOf(VL)>=0)?VL:(P&&P.level)}
+function prevLv(l){l=String(l||'');var m=l.match(/^Licence ([123])(?: (.+))?$/);if(m){if(m[1]==='1')return '';if(m[1]==='2')return 'Licence 1'+(m[2]?' '+m[2]:'');return 'Licence 2 '+(['SEG','AES','EAD'].indexOf(m[2])>=0?m[2]:'SEG')}m=l.match(/^Master ([12])(?: (.+))?$/);if(m)return m[1]==='1'?'Licence 3'+(m[2]?' '+m[2]:''):'Master 1'+(m[2]?' '+m[2]:'');return ''}
+async function loadLA(){try{LA=await call('/rest/v1/level_access?select=id,level,status&order=created_at.desc',{quiet:true});if(!Array.isArray(LA))LA=[];ls('ufr_la',{uid:S&&S.uid,l:LA})}catch(e){var c=ls('ufr_la');LA=(c&&S&&c.uid===S.uid&&c.l)?c.l:[]}}
 function view(n){if(n==='cours'){SM='cours';n='subs'}else if(n==='subs')SM='sujets';if(OFF&&n!=='home'&&n!=='subs'&&n!=='news'&&n!=='info'&&n!=='help'){toast('Disponible quand tu as internet.');return}
   if(!S&&(n==='subs'||n==='avis')){openAuth(true);say('Crée un compte ou connecte-toi pour accéder à cette partie.');return}
   document.querySelectorAll('.v').forEach(function(x){x.hidden=x.id!=='v_'+n});$('dash').scrollTop=0;tabSet(n);
@@ -822,14 +826,14 @@ async function loadAcc(){if(OFF){var c=ls('ufr_acc');ACC=(c&&S&&c.id===S.uid)?c.
 async function loadSubs(){loading($('subs'));
   try{saved=await savedSet()}catch(e){saved={}}
   await loadAcc();
-  if(!OFF){try{D.subs=await call('/rest/v1/subjects?select=*&order=subject.asc,year.desc');ls('ufr_subs',{lv:P.level,l:D.subs.filter(function(s){return lvm(s.level,P.level)})})}
+  if(!OFF){try{D.subs=await call('/rest/v1/subjects?select=*&order=subject.asc,year.desc');ls('ufr_subs',{lv:P.level,l:D.subs.filter(function(s){return lvm(s.level,P.level)||xlv().some(function(l2){return lvm(s.level,l2)})})})}
     catch(x){var c=ls('ufr_subs');if(c&&c.lv===P.level&&c.l){D.subs=c.l;OFF=true;setOff();toast('Pas de connexion : seuls tes fichiers enregistrés sont disponibles.')}else{fail($('subs'),'Impossible de charger les sujets. Vérifie ta connexion.',loadSubs);return}}}
   else{var c2=ls('ufr_subs');D.subs=(c2&&c2.lv===P.level)?c2.l:[]}
   if(!OFF){try{D.vid=await call('/rest/v1/videos?select=*&order=created_at.desc',{quiet:true});ls('ufr_vid',D.vid)}catch(e){D.vid=ls('ufr_vid')||[]}}else D.vid=[];
   drawSubs()}
 function ytOk(u){return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u||'')}
 var FIL={EAAF:'Économie agricole et agro forestier',ETRH:'Économie du travail et ressources humaines',MOSEF:'Modernisation statistiques et financier',MADO:'management des organisations',SEG:'sciences économiques et gestion',AES:'Administration économique et sociale',EAD:'EAD',CCF:'contrôle comptabilité financière',GCF:'gestion contrôle finance'};
-function ytSearch(mat){var fm=String(P.level||'').match(/\s+(SEG|AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/),fil=fm?FIL[fm[1]]:'',lv=String(P.level||'').replace(/\s+(SEG|AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/,''),base=String(mat||'').replace(/\s*\(.*\)\s*$/,'').trim(),d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
+function ytSearch(mat){var fm=String(viewLv()||'').match(/\s+(SEG|AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/),fil=fm?FIL[fm[1]]:'',lv=String(viewLv()||'').replace(/\s+(SEG|AES|EAD|EAAF|ETRH|MOSEF|CCF|MADO|GCF)$/,''),base=String(mat||'').replace(/\s*\(.*\)\s*$/,'').trim(),d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
   [['▶ Exercices corrigés','exercices corrigés'],['▶ Cours et explications','cours explications']].forEach(function(x){var a=h('a','sm alt',x[0]);a.href='https://www.youtube.com/results?search_query='+encodeURIComponent((base+' '+lv+' '+fil+' sciences économiques et gestion '+x[1]).replace(/\s+/g,' ').trim());a.target='_blank';a.rel='noopener';a.style.textDecoration='none';d.appendChild(a)});return d}
 function vnorm(x){return String(x||'').replace(/\s*\(.*\)\s*$/,'').trim().toLowerCase()}
 function vidBtns(L,withSubj){var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
@@ -844,12 +848,12 @@ function drawAcc(c){if(GRATUIT||!ACC)return;var ab=h('div','box'),full=accSub();
     ab.appendChild(h('small',null,'Abonnement : '+PRICE+' F par an pour tous les sujets et le téléchargement.'));
     var pb=h('button','btn full','S’abonner · '+PRICE+' F / an');pb.type='button';pb.style.marginTop='12px';pb.onclick=function(){view('pay')};ab.appendChild(pb)}
   c.appendChild(ab)}
-function drawSubs(){var c=$('chips');c.textContent='';c.appendChild(h('p','note','Niveau : '+P.level));drawAcc(c);
+function drawSubs(){var c=$('chips');c.textContent='';var XL=xlv();if(XL.length){var sw=h('div');sw.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';[P.level].concat(XL).forEach(function(l2){var bb=h('button','sm'+(l2===viewLv()?'':' alt'),(l2===P.level?'Mon niveau : ':'Niveau précédent : ')+l2);bb.type='button';bb.onclick=function(){VL=l2===P.level?null:l2;drawSubs()};sw.appendChild(bb)});c.appendChild(sw)}else c.appendChild(h('p','note','Niveau : '+P.level));drawAcc(c);
   $('sbh').innerHTML=(SM==='cours'?'Cours':'Anciens sujets')+'<span>.</span>';$('sq').placeholder=SM==='cours'?'Rechercher un cours':'Rechercher une matière ou une année';
-  var all=(D.subs||[]).filter(function(s){return lvm(s.level,P.level)&&(SM==='cours'?s.kind==='cours':s.kind!=='cours')}),un=all.filter(function(s){return !saved[s.file_path]});
+  var all=(D.subs||[]).filter(function(s){return lvm(s.level,viewLv())&&(SM==='cours'?s.kind==='cours':s.kind!=='cours')}),un=all.filter(function(s){return !saved[s.file_path]});
   if(!OFF&&un.length){var sum=un.reduce(function(t,s){return t+(s.size_kb||0)},0),lk=ACC&&!accSub(),sb=h('button','btn full alt',(lk?'🔒 ':'')+'Tout enregistrer pour lire sans internet'+(sum?' ('+fmt(sum)+')':''));sb.type='button';sb.onclick=function(){if(lk)view('pay');else saveAll(all)};c.appendChild(sb)}
   var q=($('sq').value||'').toLowerCase(),w=$('subs');w.textContent='';
-  var V=OFF?[]:(D.vid||[]).filter(function(v){return ytOk(v.url)&&lvm(v.level,P.level)});
+  var V=OFF?[]:(D.vid||[]).filter(function(v){return ytOk(v.url)&&lvm(v.level,viewLv())});
   var heads={};all.forEach(function(s){heads[vnorm(s.subject)]=1});
   var loose=V.filter(function(v){return !v.subject||!heads[vnorm(v.subject)]});
   if(!q&&loose.length&&SM!=='cours'){var vb=h('div','box');vb.appendChild(h('b',null,'▶ Vidéos pour t’aider'));vb.appendChild(h('small',null,'Explications et exercices sur YouTube (gratuit).'));vb.appendChild(vidBtns(loose,true));w.appendChild(vb)}
@@ -921,6 +925,8 @@ $('ob2').onclick=function(){if(S)ls('ufr_onb_'+S.uid,1);$('onb').hidden=true;che
 var asked=false;
 function askNotif(){if(asked||!window.Notification||Notification.permission!=='default')return;asked=true;var go=function(){document.removeEventListener('click',go,true);try{Notification.requestPermission()}catch(e){}};document.addEventListener('click',go,true)}
 function drawNext(sk){var w=$('nx');w.textContent='';
+  if(!OFF)LA.filter(function(a){return a.status==='invited'}).forEach(function(a){var b=h('div','box');b.style.border='1.5px solid #ffd21f';b.appendChild(h('b',null,'📩 Message de l’administration'));b.appendChild(h('small',null,'Tu peux voir les sujets et les cours de '+a.level+' pour préparer les matières que tu dois encore valider. Veux-tu activer cet accès ?'));var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
+    [['Accepter',true],['Non merci',false]].forEach(function(o){var x=h('button','sm'+(o[1]?'':' alt'),o[0]);x.type='button';x.onclick=async function(){x.disabled=true;try{await call('/rest/v1/rpc/respond_level_access',{m:'POST',b:{p_id:a.id,p_accept:o[1]}});a.status=o[1]?'active':'declined';ls('ufr_la',{uid:S.uid,l:LA});toast(o[1]?'Accès activé : tu trouveras '+a.level+' dans Sujets et Cours.':'D’accord, accès non activé.');drawNext(1)}catch(e){x.disabled=false;toast(msg(e))}};d.appendChild(x)});b.appendChild(d);w.appendChild(b)});
   exams().map(function(x){return{x:x,n:dayDiff(x.exam_date)}}).filter(function(o){return o.n>=0}).sort(function(a,b){return a.n-b.n}).slice(0,3).forEach(function(o){var b=h('div','box');if(o.n<=7)b.style.border='1.5px solid #ffd21f';b.appendChild(h('b',null,'⏰ '+o.x.title));b.appendChild(h('small',null,'Composition '+when(o.n)+' · '+fd(o.x.exam_date)));w.appendChild(b)});
   var r=sk?[]:remind();if(r.length)notify(r)}
 var lastCk=0;
@@ -940,6 +946,8 @@ async function checkNews(){if(!S||!P||OFF)return;lastCk=Date.now();
     T=remind().concat(T);if(T.length)notify(T);drawBell();drawNext(true);saveState();prefetchInfo()}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&S&&P&&!OFF&&Date.now()-lastCk>300000)checkNews()});
 setInterval(function(){if(!document.hidden&&S&&P&&!OFF)checkNews()},600000);
+function ping(){if(S&&P&&!OFF&&!document.hidden&&navigator.onLine)call('/rest/v1/rpc/ping_presence',{m:'POST',b:{},quiet:true}).catch(function(){})}
+setInterval(ping,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ping()});
 $('nr').onclick=function(){ls('ufr_news',[]);drawNews();toast('Liste vidée.')};
 $('hm').onclick=function(){show(null)};
 function fdl(d){return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
@@ -1092,7 +1100,13 @@ async function aVid(){var R=await call('/rest/v1/videos?select=*&order=created_a
   rows('lst',R,function(r){return '<b>'+esc(r.title)+'</b><small>'+esc(r.subject||'Vidéo du niveau')+' · '+esc(r.level||'Tous les niveaux')+'</small>'},function(r){return call('/rest/v1/videos?id=eq.'+r.id,{m:'DELETE'})},
     function(r){var t=prompt('Titre',r.title);if(t===null)return false;var u=prompt('Lien YouTube',r.url);if(u===null)return false;if(!ytOk(u.trim())){toast('Lien YouTube invalide.');return false}var m=prompt('Matière (vide = niveau)',r.subject||'');if(m===null)return false;return call('/rest/v1/videos?id=eq.'+r.id,{m:'PATCH',prefer:'return=minimal',b:{title:t.trim(),url:u.trim(),subject:m.trim()||null}})})}
 async function aSta(){var w=$('abody');w.textContent='';loading(w);var d;try{d=await call('/rest/v1/rpc/admin_stats',{m:'POST',b:{}})}catch(x){fail(w,'Statistiques indisponibles (le fichier SQL a-t-il été lancé ?).',aSta);return}
-  w.textContent='';var tot=d.total||0,pc=tot?Math.round((d.subs||0)*100/tot):0,money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' F'};
+  w.textContent='';
+  var pb=h('div','box');pb.style.cssText='margin-bottom:10px;border:1.5px solid #ffd21f';w.appendChild(pb);
+  (function drawPres(){call('/rest/v1/rpc/admin_presence',{m:'POST',b:{},quiet:true}).then(function(r){pb.textContent='';pb.appendChild(h('b',null,'🟢 En ligne maintenant : '+(r.online||0)));
+    pb.appendChild(h('small',null,'Actifs aujourd’hui : '+(r.today||0)+' · sur 7 jours : '+(r.week||0)));
+    if((r.names||[]).length){var nm=h('small',null,'Connectés : '+r.names.join(', '));nm.style.display='block';nm.style.marginTop='6px';pb.appendChild(nm)}
+    setTimeout(function(){if(document.body.contains(pb)&&!document.hidden)drawPres();else if(document.body.contains(pb))setTimeout(drawPres,5000)},30000)}).catch(function(){pb.textContent='';pb.appendChild(h('small',null,'Personnes en ligne : disponible après avoir lancé le fichier SQL ajout-v44.'))})})();
+  var tot=d.total||0,pc=tot?Math.round((d.subs||0)*100/tot):0,money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' F'};
   var g=h('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
   (GRATUIT?[['Inscrits',tot],['Nouveaux (7 jours)',d.new7||0],['Nouveaux (30 jours)',d.new30||0]]:[['Inscrits',tot],['Abonnés actifs',d.subs||0],['Taux d’abonnement',pc+' %'],['Paiements à valider',d.pending||0],['Nouveaux (7 jours)',d.new7||0],['Nouveaux (30 jours)',d.new30||0]]).forEach(function(x){var b=h('div','box'),v=h('b',null,String(x[1]));v.style.cssText='display:block;font-size:26px';b.appendChild(v);b.appendChild(h('small',null,x[0]));g.appendChild(b)});w.appendChild(g);
   if(!GRATUIT){var rv=h('div','box');rv.appendChild(h('b',null,'Argent encaissé : '+money(d.revenue||0)));rv.appendChild(h('small',null,'Total des paiements validés.'));rv.style.marginTop='10px';w.appendChild(rv)}
@@ -1132,12 +1146,20 @@ function csv(R){var q=function(x){return '"'+String(x==null?'':x).replace(/"/g,'
 function nrm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 async function aUsr(){var R=await call('/rest/v1/rpc/admin_list_users',{m:'POST',b:{}}),w=$('abody'),UCS={};w.textContent='';
   try{var UC=await call('/rest/v1/rpc/admin_unconfirmed',{m:'POST',b:{}});if(Array.isArray(UC))UC.forEach(function(i){UCS[i]=1})}catch(e){}
-  var RA=R;R=RA.filter(function(r){return !UCS[r.id]});
+  var RA=R,SEL={},ALA={};R=RA.filter(function(r){return !UCS[r.id]});
+  try{(await call('/rest/v1/rpc/admin_level_access',{m:'POST',b:{},quiet:true})).forEach(function(a){(ALA[a.user_id]=ALA[a.user_id]||[]).push(a)})}catch(e){}
   var f=h('input');f.type='search';f.placeholder='🔍 Chercher une personne par nom (ou email, numéro, niveau)';f.style.marginBottom='10px';f.setAttribute('autocomplete','off');w.appendChild(f);
-  var ex=h('button','sm','Exporter en CSV');ex.onclick=function(){csv(R)};w.appendChild(ex);var L=h('div');w.appendChild(L);
+  var ex=h('button','sm','Exporter en CSV');ex.onclick=function(){csv(R)};w.appendChild(ex);
+  var bar=h('div','box'),bsel=h('select'),bbtn=h('button','btn full','Envoyer l’invitation'),touched=false;bar.style.marginTop='10px';bsel.innerHTML=LX;bsel.onchange=function(){touched=true};
+  bar.appendChild(h('b',null,'Ouvrir le niveau précédent à un groupe'));bar.appendChild(h('small',null,'Coche les étudiants concernés dans la liste, choisis le niveau à ouvrir, puis envoie l’invitation. Ils la verront sur leur accueil et devront l’accepter.'));bsel.style.margin='10px 0';bar.appendChild(bsel);bar.appendChild(bbtn);
+  function selUpd(sug){var ids=Object.keys(SEL);bbtn.textContent='Envoyer l’invitation ('+ids.length+' sélectionné'+(ids.length>1?'s':'')+')';bbtn.disabled=!ids.length;if(sug&&!touched&&ids.length){var pv=prevLv(SEL[ids[0]].level);if(pv)bsel.value=pv}}
+  bbtn.onclick=async function(){var ids=Object.keys(SEL);if(!ids.length)return;if(!confirm('Envoyer l’invitation « '+bsel.value+' » à '+ids.length+' étudiant(s) ?'))return;try{await call('/rest/v1/rpc/admin_invite_level',{m:'POST',b:{uids:ids,p_level:bsel.value}});toast('Invitation envoyée.');aUsr()}catch(x){toast(msg(x))}};
+  w.appendChild(bar);selUpd(false);var L=h('div');w.appendChild(L);
   function draw(){L.textContent='';var qs=nrm(f.value).split(/\s+/).filter(Boolean),src=qs.length?RA:R,M=src.filter(function(r){var t=nrm(r.full_name+' '+r.email+' '+r.level+' '+r.phone);return qs.every(function(w2){return t.indexOf(w2)>=0})});
     L.appendChild(h('p','note',qs.length?(M.length?M.length+' résultat(s) : cette personne est inscrite.':'Aucun inscrit trouvé à ce nom.'):R.length+' inscrit(s)'));
     M.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.full_name)+'</b><small>'+esc(r.email)+' · '+esc(r.phone||'')+' · '+esc(r.level||'')+' · '+fd(r.created_at)+(r.role==='admin'?' · administrateur':'')+(UCS[r.id]?' · ⚠ email pas encore confirmé':'')+'</small>';
+      if(r.role!=='admin'){var lb=h('label');lb.style.cssText='display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px';var cb=h('input');cb.type='checkbox';cb.checked=!!SEL[r.id];cb.style.cssText='width:20px;height:20px';cb.onchange=function(){if(cb.checked)SEL[r.id]=r;else delete SEL[r.id];selUpd(true)};lb.appendChild(cb);lb.appendChild(document.createTextNode('Sélectionner pour le niveau précédent'));b.appendChild(lb);
+        (ALA[r.id]||[]).forEach(function(a){var t=h('small',null,'Accès '+a.level+' : '+({invited:'invitation envoyée',active:'activé par l’étudiant',declined:'refusé par l’étudiant'}[a.status]||a.status));t.style.display='block';b.appendChild(t);var rm=h('button','sm','Retirer '+a.level);rm.onclick=async function(){try{await call('/rest/v1/rpc/admin_remove_level',{m:'POST',b:{p_user:r.id,p_level:a.level}});toast('Accès retiré.');aUsr()}catch(x){toast(msg(x))}};b.appendChild(rm)})}
       if(r.id!==S.uid){var d=h('div');d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center';
         if(r.role!=='admin'){var sel=h('select');sel.style.cssText='width:auto;padding:10px 14px';sel.innerHTML=(LV.indexOf(r.level)<0?'<option>'+esc(r.level)+'</option>':'')+LX;sel.value=r.level;
           sel.onchange=async function(){try{await call('/rest/v1/profiles?id=eq.'+r.id,{m:'PATCH',prefer:'return=minimal',b:{level:sel.value}});r.level=sel.value;toast('Niveau modifié.')}catch(x){toast(msg(x));aUsr()}};d.appendChild(sel)}
