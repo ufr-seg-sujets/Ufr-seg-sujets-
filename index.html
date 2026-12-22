@@ -446,7 +446,8 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
     <div class="cards">
       <button class="sc c1" data-v="subs"><div><h3>Anciens sujets</h3><p>Par niveau, matière et année.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="32" height="40" rx="3" fill="#cfe2ff"/><rect x="16" y="8" width="32" height="40" rx="3" fill="#fff"/><path d="M23 18h18M23 25h18M23 32h12"/><path d="M40 52l14-14 5 5-14 14-7 2z" fill="#ffd21f"/></svg><span class="go">↗</span></button>
       <button class="sc c2" data-v="info"><div><h3>Infos de l’UFR</h3><p>Présentation, annonces, examens.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28L32 12l24 16z" fill="#fff"/><path d="M14 28v22M26 28v22M38 28v22M50 28v22"/><path d="M8 52h48"/><path d="M32 12V5"/><path d="M32 5h9l-3 3 3 3h-9" fill="#ffd21f"/></svg><span class="go">↗</span></button>
-      <button class="sc c2" data-v="cours"><div><h3>Cours</h3><p>Les cours de ton niveau, à lire et à télécharger.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="44" rx="4" fill="#fff"/><path d="M12 14a4 4 0 0 1 4-4h8v44h-8a4 4 0 0 1-4-4z" fill="#ffd21f"/><path d="M30 20h16M30 28h16M30 36h10"/></svg></button>
+      <button class="sc c3" data-v="quiz"><div><h3>Quiz</h3><p>Teste-toi par matière avec des QCM corrigés.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22" fill="#ffd21f"/><path d="M25 26a7 7 0 1 1 10 6c-2 1-3 3-3 5"/><circle cx="32" cy="45" r="1.5" fill="#0a1740"/></svg></button>
+      <button class="sc c2" data-v="cours"><div><h3>Cours et fiches</h3><p>Les cours et fiches de révision de ton niveau.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="44" rx="4" fill="#fff"/><path d="M12 14a4 4 0 0 1 4-4h8v44h-8a4 4 0 0 1-4-4z" fill="#ffd21f"/><path d="M30 20h16M30 28h16M30 36h10"/></svg></button>
       <button class="sc c3" data-v="help"><div><h3>Cours de renforcement</h3><p>Contacte une personne qui t’aide dans ta matière.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="40" height="30" rx="3" fill="#fff"/><path d="M12 36l9-9 7 6 12-14"/><path d="M33 19h7v7"/><path d="M26 42v10M18 52h16"/><circle cx="50" cy="16" r="8" fill="#fff"/><path d="M47 24h6M48 28h4"/></svg><span class="go">↗</span></button>
       <button class="sc c1" data-v="avis"><div><h3>Donner mon avis</h3><p>Il sera relu avant d’être publié.</p></div><svg viewBox="0 0 64 64" fill="none" stroke="#0a1740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h44v30H30l-12 10V42h-8z" fill="#fff"/><path d="M32 18l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd21f"/></svg><span class="go">↗</span></button>
     <button class="sc c1" data-v="prop"><div><h3>Proposer un sujet</h3><p>Envoie un PDF ou des photos, validés avant publication.</p></div><span class="go">↗</span></button>
@@ -472,7 +473,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
       <label for="q1">Niveau</label><select id="q1"></select>
       <label for="q2">Matière</label><input id="q2" required>
       <label for="q3">Année de fin (2024 pour 2023-2024)</label><input id="q3" type="number" min="2000" max="2100" required>
-      <label for="q4">Type</label><select id="q4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option></select>
+      <label for="q4">Type</label><select id="q4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option><option value="fiche">Fiche de révision</option></select>
       <label for="q5">Fichiers (PDF ou photos, 10 maximum, 15 Mo chacun)</label><input id="q5" type="file" accept="application/pdf,image/*" multiple required>
       <button class="btn full" type="submit">Envoyer <span>↗</span></button>
     </form>
@@ -536,6 +537,12 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
     <button class="sm" data-v="home">← Retour</button>
     <h2 id="sbh">Anciens sujets<span>.</span></h2>
     <div class="chips" id="chips"></div><input id="sq" type="search" placeholder="Rechercher une matière ou une année" style="margin-bottom:6px"><div id="subs"></div>
+  </div>
+
+  <div class="v" id="v_quiz" hidden>
+    <button class="sm" data-v="home">← Retour</button>
+    <h2>Quiz<span>.</span></h2>
+    <div id="qz"></div>
   </div>
 
   <div class="v" id="v_info" hidden>
@@ -768,21 +775,38 @@ async function enterOn(){
   $('hi').textContent='Bonjour '+(P.full_name||'').split(' ')[0];$('admcard').hidden=P.role!=='admin';if(P.role==='admin')call('/rest/v1/submissions?select=id&status=eq.pending').then(function(r){if(r.length){AT='pro';document.querySelector('#admcard p').textContent=r.length+' sujet(s) à valider';toast(r.length+' sujet(s) proposé(s) à valider dans Administration.')}}).catch(function(){});$('lo').textContent='Déconnexion';document.querySelectorAll('[data-v="subs"] p,[data-v="avis"] p').forEach(function(x){if(x.dataset.t)x.textContent=x.dataset.t});
   var c=await call('/rest/v1/settings?select=key,value');CFG={};c.forEach(function(x){CFG[x.key]=x.value});ls('ufr_cfg',CFG);
   view('home');show('dash')}
-var TB={cours:1,home:0,subs:1,info:2,help:3,me:4,news:0,prop:0,avis:0,adm:0,pay:1};
+var TB={quiz:0,cours:1,home:0,subs:1,info:2,help:3,me:4,news:0,prop:0,avis:0,adm:0,pay:1};
 function tabSet(n){var i=TB[n];if(i===undefined)i=0;$('tabs').querySelector('.ind').style.transform='translateX('+(i*100)+'%)';Array.prototype.forEach.call($('tabs').querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===i)})}
 document.querySelectorAll('#tabs [data-t]').forEach(function(b){b.onclick=function(){view(b.dataset.t)}});
 function stepSet(i){Array.prototype.forEach.call($('stp').children,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.firstChild.textContent=k<i?'✓':String(k+1)})}
 $('stp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.s,w=$('isw');w.scrollTo({left:i*w.clientWidth,behavior:'smooth'});stepSet(i)});
 var swT=0;$('isw').addEventListener('scroll',function(){var w=this;cancelAnimationFrame(swT);swT=requestAnimationFrame(function(){stepSet(Math.round(w.scrollLeft/Math.max(1,w.clientWidth)))})},{passive:true});
-var SM='sujets',LA=[],VL=null;
+var SM='sujets',LA=[],VL=null,QZ=[];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+async function loadQuiz(){var w=$('qz');w.textContent='';loading(w);try{QZ=await call('/rest/v1/quiz_questions?select=*&order=id.asc&limit=1000')}catch(x){fail(w,'Les quiz ne sont pas disponibles pour le moment.',loadQuiz);return}drawQuizHome()}
+function drawQuizHome(){var w=$('qz');w.textContent='';var XL=xlv();
+  if(XL.length){var sw=h('div');sw.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';[P.level].concat(XL).forEach(function(l2){var bb=h('button','sm'+(l2===viewLv()?'':' alt'),(l2===P.level?'Mon niveau : ':'Niveau précédent : ')+l2);bb.type='button';bb.onclick=function(){VL=l2===P.level?null:l2;drawQuizHome()};sw.appendChild(bb)});w.appendChild(sw)}
+  else w.appendChild(h('p','note','Niveau : '+P.level+' · 10 questions tirées au hasard, corrigées tout de suite.'));
+  var by={};QZ.filter(function(q){return Array.isArray(q.options)&&lvm(q.level,viewLv())}).forEach(function(q){(by[q.subject]=by[q.subject]||[]).push(q)});
+  var ks=Object.keys(by).sort();if(!ks.length){w.appendChild(h('div','box','Aucun quiz pour ce niveau pour l’instant. Reviens bientôt !'));return}
+  ks.forEach(function(k){var b=h('div','box');b.appendChild(h('b',null,k));b.appendChild(h('small',null,by[k].length+' question'+(by[k].length>1?'s':'')));var g=h('button','sm','Commencer');g.type='button';g.style.marginTop='10px';g.onclick=function(){quizRun(k,by[k])};b.appendChild(g);w.appendChild(b)})}
+function quizRun(subj,pool){var w=$('qz'),Q=shuf(pool).slice(0,10),i=0,sc=0;
+  function ask(){w.textContent='';var q=Q[i],b=h('div','box');b.appendChild(h('small',null,subj+' · Question '+(i+1)+' sur '+Q.length));var qq=h('b',null,q.question);qq.style.cssText='display:block;margin:8px 0 12px';b.appendChild(qq);
+    var opts=shuf(q.options.map(function(t,k){return{t:t,k:k}})),done=false,bs=[];
+    opts.forEach(function(o){var x=h('button','btn full alt',o.t);x.type='button';x.style.cssText='margin:6px 0;text-align:left;white-space:normal';x.onclick=function(){if(done)return;done=true;var ok=o.k===q.answer;if(ok)sc++;bs.forEach(function(y){y.disabled=true;if(y._k===q.answer){y.style.background='#1f9d55';y.style.color='#fff'}});if(!ok){x.style.background='#d64545';x.style.color='#fff'}
+        var r=h('div','note',(ok?'✅ Bonne réponse !':'❌ Mauvaise réponse.')+(q.explanation?' '+q.explanation:''));r.style.margin='10px 0';b.appendChild(r);
+        var nx=h('button','btn full',i+1<Q.length?'Question suivante':'Voir mon score');nx.type='button';nx.onclick=function(){i++;if(i<Q.length)ask();else fin()};b.appendChild(nx)};x._k=o.k;bs.push(x);b.appendChild(x)});w.appendChild(b)}
+  function fin(){w.textContent='';var pc=Math.round(sc*100/Q.length),b=h('div','box');b.appendChild(h('b',null,'Score : '+sc+' / '+Q.length+' ('+pc+' %)'));b.appendChild(h('small',null,pc>=80?'Excellent ! Tu maîtrises bien cette matière.':pc>=50?'Bien, continue à t’entraîner pour progresser.':'Relis tes cours et les corrigés, puis réessaie.'));w.appendChild(b);
+    var a=h('button','btn full','Recommencer');a.type='button';a.onclick=function(){quizRun(subj,pool)};var c=h('button','btn full alt','Autres matières');c.type='button';c.onclick=drawQuizHome;c.style.marginTop='8px';w.appendChild(a);w.appendChild(c)}
+  ask()}
 function xlv(){return LA.filter(function(a){return a.status==='active'}).map(function(a){return a.level})}
 function viewLv(){return(VL&&xlv().indexOf(VL)>=0)?VL:(P&&P.level)}
 function prevLv(l){l=String(l||'');var m=l.match(/^Licence ([123])(?: (.+))?$/);if(m){if(m[1]==='1')return '';if(m[1]==='2')return 'Licence 1'+(m[2]?' '+m[2]:'');return 'Licence 2 '+(['SEG','AES','EAD'].indexOf(m[2])>=0?m[2]:'SEG')}m=l.match(/^Master ([12])(?: (.+))?$/);if(m)return m[1]==='1'?'Licence 3'+(m[2]?' '+m[2]:''):'Master 1'+(m[2]?' '+m[2]:'');return ''}
 async function loadLA(){try{LA=await call('/rest/v1/level_access?select=id,level,status&order=created_at.desc',{quiet:true});if(!Array.isArray(LA))LA=[];ls('ufr_la',{uid:S&&S.uid,l:LA})}catch(e){var c=ls('ufr_la');LA=(c&&S&&c.uid===S.uid&&c.l)?c.l:[]}}
 function view(n){if(n==='cours'){SM='cours';n='subs'}else if(n==='subs')SM='sujets';if(OFF&&n!=='home'&&n!=='subs'&&n!=='news'&&n!=='info'&&n!=='help'){toast('Disponible quand tu as internet.');return}
-  if(!S&&(n==='subs'||n==='avis')){openAuth(true);say('Crée un compte ou connecte-toi pour accéder à cette partie.');return}
+  if(!S&&(n==='subs'||n==='avis'||n==='quiz')){openAuth(true);say('Crée un compte ou connecte-toi pour accéder à cette partie.');return}
   document.querySelectorAll('.v').forEach(function(x){x.hidden=x.id!=='v_'+n});$('dash').scrollTop=0;tabSet(n);
-  if(n==='subs')loadSubs();if(n==='info'){$('isw').scrollLeft=0;stepSet(0);loadInfo()}if(n==='help')drawHelp().catch(function(){});if(n==='avis')loadMine();if(n==='adm')admView();if(n==='me')fillMe();if(n==='prop')loadProp();if(n==='pay')loadPay();if(n==='news')drawNews();if(n==='home'){drawNext();drawBell()}}
+  if(n==='subs')loadSubs();if(n==='quiz')loadQuiz();if(n==='info'){$('isw').scrollLeft=0;stepSet(0);loadInfo()}if(n==='help')drawHelp().catch(function(){});if(n==='avis')loadMine();if(n==='adm')admView();if(n==='me')fillMe();if(n==='prop')loadProp();if(n==='pay')loadPay();if(n==='news')drawNews();if(n==='home'){drawNext();drawBell()}}
 document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){view(b.dataset.v)}});
 $('lo').onclick=function(){if(!S){openAuth(true);return}call('/auth/v1/logout',{m:'POST',quiet:true}).catch(function(){});S=null;P=null;ls('ufr_s',null);try{caches.delete('ufr-state')}catch(e){}show(null)};
 function brOpts(c){var o='';if(c==='Licence 1'||c==='Licence 2')BR.L12.forEach(function(b){o+='<option>'+c+' '+b+'</option>'});else if(c==='Licence 3')BR.L3.forEach(function(b){o+='<option>Licence 3 '+b+'</option>'});else['Master 1','Master 2'].forEach(function(m){BR.M.forEach(function(b){o+='<option>'+m+' '+b+'</option>'})});return o}
@@ -817,7 +841,7 @@ async function getBlob(path,keep){var c=await caches.open('ufr-files-v1'),k=new 
   if(keep!==false){await c.put(k,new Response(b,{headers:{'Content-Type':t}}));saved[path]=1}return b}
 var GRATUIT=true,ACC=null,FREE=3,PRICE='1 000'; /* GRATUIT=true : tout est gratuit. Mettre false pour revenir au mode abonnement */
 function accSub(){if(GRATUIT)return true;return !!(ACC&&ACC.sub&&(!ACC.exp||new Date(ACC.exp)>new Date()))}
-function KL(k){return k==='corrige'?'corrigé':k==='cours'?'cours':'sujet'}
+function KL(k){return k==='corrige'?'corrigé':k==='cours'?'cours':k==='fiche'?'fiche de révision':'sujet'}
 function dk(s){return (s.level||'')+'|'+(s.subject||'')+'|'+(s.year||'')+'|'+(s.kind||'')}
 function accSave(){if(S)ls('ufr_acc',{id:S.uid,a:ACC})}
 async function loadAcc(){if(OFF){var c=ls('ufr_acc');ACC=(c&&S&&c.id===S.uid)?c.a:null;return}
@@ -849,8 +873,8 @@ function drawAcc(c){if(GRATUIT||!ACC)return;var ab=h('div','box'),full=accSub();
     var pb=h('button','btn full','S’abonner · '+PRICE+' F / an');pb.type='button';pb.style.marginTop='12px';pb.onclick=function(){view('pay')};ab.appendChild(pb)}
   c.appendChild(ab)}
 function drawSubs(){var c=$('chips');c.textContent='';var XL=xlv();if(XL.length){var sw=h('div');sw.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';[P.level].concat(XL).forEach(function(l2){var bb=h('button','sm'+(l2===viewLv()?'':' alt'),(l2===P.level?'Mon niveau : ':'Niveau précédent : ')+l2);bb.type='button';bb.onclick=function(){VL=l2===P.level?null:l2;drawSubs()};sw.appendChild(bb)});c.appendChild(sw)}else c.appendChild(h('p','note','Niveau : '+P.level));drawAcc(c);
-  $('sbh').innerHTML=(SM==='cours'?'Cours':'Anciens sujets')+'<span>.</span>';$('sq').placeholder=SM==='cours'?'Rechercher un cours':'Rechercher une matière ou une année';
-  var all=(D.subs||[]).filter(function(s){return lvm(s.level,viewLv())&&(SM==='cours'?s.kind==='cours':s.kind!=='cours')}),un=all.filter(function(s){return !saved[s.file_path]});
+  $('sbh').innerHTML=(SM==='cours'?'Cours et fiches':'Anciens sujets')+'<span>.</span>';$('sq').placeholder=SM==='cours'?'Rechercher un cours ou une fiche':'Rechercher une matière ou une année';
+  var all=(D.subs||[]).filter(function(s){return lvm(s.level,viewLv())&&(SM==='cours'?(s.kind==='cours'||s.kind==='fiche'):(s.kind!=='cours'&&s.kind!=='fiche'))}),un=all.filter(function(s){return !saved[s.file_path]});
   if(!OFF&&un.length){var sum=un.reduce(function(t,s){return t+(s.size_kb||0)},0),lk=ACC&&!accSub(),sb=h('button','btn full alt',(lk?'🔒 ':'')+'Tout enregistrer pour lire sans internet'+(sum?' ('+fmt(sum)+')':''));sb.type='button';sb.onclick=function(){if(lk)view('pay');else saveAll(all)};c.appendChild(sb)}
   var q=($('sq').value||'').toLowerCase(),w=$('subs');w.textContent='';
   var V=OFF?[]:(D.vid||[]).filter(function(v){return ytOk(v.url)&&lvm(v.level,viewLv())});
@@ -859,7 +883,7 @@ function drawSubs(){var c=$('chips');c.textContent='';var XL=xlv();if(XL.length)
   if(!q&&loose.length&&SM!=='cours'){var vb=h('div','box');vb.appendChild(h('b',null,'▶ Vidéos pour t’aider'));vb.appendChild(h('small',null,'Explications et exercices sur YouTube (gratuit).'));vb.appendChild(vidBtns(loose,true));w.appendChild(vb)}
   var shown={};
   var l=all.filter(function(s){return (!OFF||saved[s.file_path])&&(!q||(s.subject+' '+ay(s.year)+' '+s.year).toLowerCase().indexOf(q)>=0)});
-  if(!l.length){w.appendChild(h('div','box',q?'Aucun résultat.':OFF?'Aucun fichier enregistré sur ce téléphone.':(SM==='cours'?'Aucun cours pour ce niveau pour l’instant.':'Aucun sujet pour ce niveau pour l’instant.')));return}
+  if(!l.length){w.appendChild(h('div','box',q?'Aucun résultat.':OFF?'Aucun fichier enregistré sur ce téléphone.':(SM==='cours'?'Aucun cours ni fiche pour ce niveau pour l’instant.':'Aucun sujet pour ce niveau pour l’instant.')));return}
   l.sort(function(a,b){return a.subject<b.subject?-1:a.subject>b.subject?1:(b.year-a.year)||(a.kind<b.kind?-1:a.kind>b.kind?1:0)||((a.part||1)-(b.part||1))});
   var n={};l.forEach(function(s){var k=s.subject+s.year+s.kind;n[k]=(n[k]||0)+1});
   var cs='',key='',bt;
@@ -1040,8 +1064,8 @@ function sl(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 async function admView(){var c=$('atabs'),w=$('abody'),n=0;
   try{n=(await call('/rest/v1/submissions?select=id&status=eq.pending')).length}catch(e){}
   c.textContent='';
-  [['pro','À valider'+(n?' ('+n+')':'')],['lot','Import en lot'],['subs','Sujets'],['ann','Annonces'],['cal','Examens'],['hlp','Aide'],['sta','Stats'],['vid','Vidéos'],['set','Réglages'],['rev','Avis'],['usr','Inscrits']].forEach(function(t){var b=h('button',t[0]===AT?'on':'',t[1]);b.onclick=function(){AT=t[0];admView()};c.appendChild(b)});
-  if(GRATUIT&&AT==='pay')AT='pro';loading(w);({pro:aPro,lot:aLot,subs:aSubs,ann:aAnn,cal:aCal,pay:aPay,hlp:aHlp,sta:aSta,vid:aVid,set:aSet,rev:aRev,usr:aUsr})[AT]().catch(function(){w.textContent='Impossible de charger cette partie.'})}
+  [['pro','À valider'+(n?' ('+n+')':'')],['lot','Import en lot'],['subs','Sujets'],['ann','Annonces'],['cal','Examens'],['hlp','Aide'],['sta','Stats'],['vid','Vidéos'],['qz','Quiz'],['set','Réglages'],['rev','Avis'],['usr','Inscrits']].forEach(function(t){var b=h('button',t[0]===AT?'on':'',t[1]);b.onclick=function(){AT=t[0];admView()};c.appendChild(b)});
+  if(GRATUIT&&AT==='pay')AT='pro';loading(w);({pro:aPro,lot:aLot,subs:aSubs,ann:aAnn,cal:aCal,pay:aPay,hlp:aHlp,sta:aSta,vid:aVid,qz:aQuiz,set:aSet,rev:aRev,usr:aUsr})[AT]().catch(function(){w.textContent='Impossible de charger cette partie.'})}
 async function aPro(){var R=await call('/rest/v1/submissions?select=*&status=eq.pending&order=created_at.asc'),w=$('abody');w.textContent='';
   if(!R.length)w.appendChild(h('div','box','Aucun sujet en attente.'));
   R.forEach(function(r){var b=h('div','box');b.innerHTML='<b>'+esc(r.subject)+'</b><small>'+esc(r.level)+' · '+ay(r.year)+' · '+KL(r.kind)+' · '+esc(r.author_name)+' · '+r.file_paths.length+' fichier(s) · '+fd(r.created_at)+'</small>';
@@ -1057,7 +1081,7 @@ function rows(id,R,txt,del,edit){var w=$(id);w.textContent='';if(!R.length)w.app
     var d=h('button','sm','Retirer');d.onclick=async function(){if(!confirm('Retirer cet élément ?'))return;try{await del(r);toast('Retiré.');admView()}catch(x){toast(msg(x))}};
     k.appendChild(d);b.appendChild(s);b.appendChild(k);w.appendChild(b)})}
 async function aLot(){var w=$('abody');
-  w.innerHTML='<form id="fl2"><label>Niveau</label><select id="l1">'+LO+'</select><label>Année de fin (2024 pour 2023-2024)</label><input id="l2" type="number" min="2000" max="2100" required><label>Type</label><select id="l3"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option></select><label>Fichiers : un par matière, le nom du fichier devient la matière</label><input id="l4" type="file" accept="application/pdf,image/*" multiple required><div id="lp"></div><button class="btn full">Importer <span>↗</span></button></form>';
+  w.innerHTML='<form id="fl2"><label>Niveau</label><select id="l1">'+LO+'</select><label>Année de fin (2024 pour 2023-2024)</label><input id="l2" type="number" min="2000" max="2100" required><label>Type</label><select id="l3"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option><option value="fiche">Fiche de révision</option></select><label>Fichiers : un par matière, le nom du fichier devient la matière</label><input id="l4" type="file" accept="application/pdf,image/*" multiple required><div id="lp"></div><button class="btn full">Importer <span>↗</span></button></form>';
   $('l4').onchange=function(){var lp=$('lp');lp.textContent='';if(this.files.length)lp.appendChild(h('p','note','Vérifie la matière de chaque fichier :'));
     Array.prototype.forEach.call(this.files,function(f){var i=h('input');i.value=f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim();i.style.marginTop='8px';lp.appendChild(i)})};
   $('fl2').onsubmit=async function(e){e.preventDefault();var F=Array.prototype.slice.call($('l4').files),I=$('lp').querySelectorAll('input'),n=0;if(!F.length)return;
@@ -1066,7 +1090,7 @@ async function aLot(){var w=$('abody');
         await call('/rest/v1/subjects',{m:'POST',prefer:'return=minimal',b:{level:$('l1').value,subject:m,year:+$('l2').value,kind:$('l3').value,file_path:path,part:1,size_kb:Math.round(f.size/1024)}});n++}
       toast(n+' sujet(s) importé(s).');AT='subs';admView()}catch(x){toast(msg(x)+' ('+n+' importé(s) avant l’erreur)')}}}
 async function aSubs(){var R=await call('/rest/v1/subjects?select=*&order=level.asc,subject.asc,year.desc'),w=$('abody');
-  w.innerHTML='<form id="f1"><label>Niveau</label><select id="x1">'+LO+'</select><label>Matière</label><input id="x2" required><label>Année de fin (2024 pour 2023-2024)</label><input id="x3" type="number" min="2000" max="2100" required><label>Type</label><select id="x4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option></select><label>Fichiers (PDF ou photos, plusieurs pages possibles)</label><input id="x5" type="file" accept="application/pdf,image/*" multiple required><button class="btn full">Ajouter <span>↗</span></button></form><h3>Déjà en ligne</h3><div id="lst"></div>';
+  w.innerHTML='<form id="f1"><label>Niveau</label><select id="x1">'+LO+'</select><label>Matière</label><input id="x2" required><label>Année de fin (2024 pour 2023-2024)</label><input id="x3" type="number" min="2000" max="2100" required><label>Type</label><select id="x4"><option value="sujet">Sujet</option><option value="corrige">Corrigé</option><option value="cours">Cours</option><option value="fiche">Fiche de révision</option></select><label>Fichiers (PDF ou photos, plusieurs pages possibles)</label><input id="x5" type="file" accept="application/pdf,image/*" multiple required><button class="btn full">Ajouter <span>↗</span></button></form><h3>Déjà en ligne</h3><div id="lst"></div>';
   $('f1').onsubmit=async function(e){e.preventDefault();var F=Array.prototype.slice.call($('x5').files);if(!F.length)return;
     try{for(var i=0;i<F.length;i++){var f=F[i],ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,''),path=sl($('x1').value)+'/'+(sl($('x2').value)||'matiere')+'/'+$('x3').value+'-'+$('x4').value+'-p'+(i+1)+'-'+Date.now()+'.'+ext;
         toast('Envoi '+(i+1)+' sur '+F.length+'…');await call('/storage/v1/object/sujets/'+path,{m:'POST',raw:f,ct:f.type||'application/octet-stream'});
@@ -1099,6 +1123,14 @@ async function aVid(){var R=await call('/rest/v1/videos?select=*&order=created_a
     try{await call('/rest/v1/videos',{m:'POST',prefer:'return=minimal',b:{title:$('v1').value.trim(),url:u,subject:$('v3').value.trim()||null,level:$('v4').value||null}});toast('Vidéo ajoutée.');admView()}catch(x){toast(msg(x))}};
   rows('lst',R,function(r){return '<b>'+esc(r.title)+'</b><small>'+esc(r.subject||'Vidéo du niveau')+' · '+esc(r.level||'Tous les niveaux')+'</small>'},function(r){return call('/rest/v1/videos?id=eq.'+r.id,{m:'DELETE'})},
     function(r){var t=prompt('Titre',r.title);if(t===null)return false;var u=prompt('Lien YouTube',r.url);if(u===null)return false;if(!ytOk(u.trim())){toast('Lien YouTube invalide.');return false}var m=prompt('Matière (vide = niveau)',r.subject||'');if(m===null)return false;return call('/rest/v1/videos?id=eq.'+r.id,{m:'PATCH',prefer:'return=minimal',b:{title:t.trim(),url:u.trim(),subject:m.trim()||null}})})}
+async function aQuiz(){var R=await call('/rest/v1/quiz_questions?select=*&order=id.desc&limit=200'),w=$('abody');
+  w.innerHTML='<form id="fq1"><h3>Ajouter une question</h3><label>Niveau</label><select id="qa1">'+LO+'</select><label>Matière</label><input id="qa2" required><label>Question</label><textarea id="qa3" required></textarea><label>Choix A</label><input id="qa4" required><label>Choix B</label><input id="qa5" required><label>Choix C</label><input id="qa6" required><label>Choix D</label><input id="qa7" required><label>Bonne réponse</label><select id="qa8"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><label>Explication (facultatif)</label><input id="qa9"><button class="btn full">Ajouter <span>↗</span></button></form>'
+   +'<form id="fq2"><h3>Ajouter plusieurs questions d’un coup</h3><label>Niveau</label><select id="qb1">'+LO+'</select><label>Matière</label><input id="qb2" required><label>Une question par ligne, au format :<br><small>Question | Choix A | Choix B | Choix C | Choix D | Lettre de la bonne réponse | Explication (facultatif)</small></label><textarea id="qb3" rows="8" required placeholder="Quelle est la capitale de la Côte d’Ivoire ? | Abidjan | Yamoussoukro | Bouaké | Daloa | B | Yamoussoukro est la capitale politique."></textarea><button class="btn full">Importer <span>↗</span></button></form><h3>Questions enregistrées ('+R.length+')</h3><div id="lst"></div>';
+  $('fq1').onsubmit=async function(e){e.preventDefault();try{await call('/rest/v1/quiz_questions',{m:'POST',prefer:'return=minimal',b:{level:$('qa1').value,subject:$('qa2').value.trim(),question:$('qa3').value.trim(),options:[$('qa4').value.trim(),$('qa5').value.trim(),$('qa6').value.trim(),$('qa7').value.trim()],answer:+$('qa8').value,explanation:$('qa9').value.trim()||null}});toast('Question ajoutée.');admView()}catch(x){toast(msg(x))}};
+  $('fq2').onsubmit=async function(e){e.preventDefault();var out=[],bad=0;$('qb3').value.split(/\r?\n/).forEach(function(l){if(!l.trim())return;var p=l.split('|').map(function(x){return x.trim()}),k='ABCD'.indexOf((p[5]||'').toUpperCase());if(p.length<6||!p[0]||p.slice(1,5).some(function(x){return !x})||k<0||(p[5]||'').length!==1){bad++;return}out.push({level:$('qb1').value,subject:$('qb2').value.trim(),question:p[0],options:p.slice(1,5),answer:k,explanation:p[6]||null})});
+    if(!out.length){toast('Aucune ligne valide. Vérifie le format.');return}
+    try{await call('/rest/v1/quiz_questions',{m:'POST',prefer:'return=minimal',b:out});toast(out.length+' question(s) importée(s)'+(bad?' · '+bad+' ligne(s) ignorée(s)':'')+'.');admView()}catch(x){toast(msg(x))}};
+  rows('lst',R,function(r){return '<b>'+esc(r.question)+'</b><small>'+esc(r.level)+' · '+esc(r.subject)+' · bonne réponse : '+'ABCD'.charAt(r.answer)+'</small>'},function(r){return call('/rest/v1/quiz_questions?id=eq.'+r.id,{m:'DELETE'})})}
 async function aSta(){var w=$('abody');w.textContent='';loading(w);var d;try{d=await call('/rest/v1/rpc/admin_stats',{m:'POST',b:{}})}catch(x){fail(w,'Statistiques indisponibles (le fichier SQL a-t-il été lancé ?).',aSta);return}
   w.textContent='';
   var pb=h('div','box');pb.style.cssText='margin-bottom:10px;border:1.5px solid #ffd21f';w.appendChild(pb);
