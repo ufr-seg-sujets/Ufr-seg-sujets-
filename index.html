@@ -244,10 +244,10 @@ h1{animation:up .9s .1s backwards}
 .mt button{flex:1 0 auto;font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}.mt button.on{background:var(--yellow);color:#0a1740}
 .cards .sc[data-v="subs"],.cards .sc[data-v="cours"],.cards .sc[data-v="quiz"]{display:none}
 #v_home>h2{display:none}
-#sp{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
-#sp span{position:absolute;top:-8vh;opacity:.0;animation:spf linear infinite;will-change:transform}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+#snow span{position:absolute;top:-8vh;opacity:.0;animation:spf linear infinite;will-change:transform}
 @keyframes spf{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translate3d(var(--dx,20px),112vh,0) rotate(360deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){#sp{display:none}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
 #tabs button.on b{color:var(--yellow)}
 #tabs .ind{position:absolute;top:-25px;left:0;width:20%;display:grid;place-items:center;z-index:1;transition:transform .45s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
 #tabs .ind i{width:58px;height:58px;border-radius:50%;background:var(--yellow);border:6px solid var(--bg);box-sizing:border-box;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -624,7 +624,7 @@ sp.addEventListener('click',end);setTimeout(end,4200)})();
   <button type="button" data-t="quiz"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></span><b>Quiz</b></button>
   <button type="button" data-t="me"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><b>Compte</b></button>
 </nav>
-<div id="sp" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
 <div id="wel" hidden><div class="ob">
   <h3 id="welt">Bienvenue</h3>
   <p class="note">Merci de rejoindre l’application <b>UFR SEG sujets</b>. Tu y trouves :</p>
@@ -1323,7 +1323,7 @@ function seasonDef(){var m=new Date().getMonth()+1,y=new Date().getFullYear(),T=
  11:{k:'rent',e:'📚',c:'#35d0a0',p:['📚','✏️','💡','🎓'],t:'C’est le temps des révisions : courage, tu vas y arriver !'}};
  return T[m]||null}
 function seasonOn(){return ls('ufr_season')!=='off'&&!!seasonDef()}
-function seasonApply(){var r=document.documentElement,d=seasonDef(),sp=$('sp');sp.textContent='';
+function seasonApply(){var r=document.documentElement,d=seasonDef(),sp=$('snow');sp.textContent='';
   if(!seasonOn()){r.removeAttribute('data-season');r.style.removeProperty('--yellow');return}
   r.setAttribute('data-season',d.k);r.style.setProperty('--yellow',d.c);
   var n=12;for(var i=0;i<n;i++){var e=document.createElement('span');e.textContent=d.p[i%d.p.length];e.style.cssText='left:'+Math.round(Math.random()*96)+'%;font-size:'+(14+Math.round(Math.random()*12))+'px;animation-duration:'+(9+Math.round(Math.random()*9))+'s;animation-delay:-'+Math.round(Math.random()*14)+'s;--dx:'+(Math.round(Math.random()*80)-40)+'px';sp.appendChild(e)}}
