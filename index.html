@@ -895,7 +895,7 @@ async function drawEvals(box){
     else{var g=h('button','sm','Commencer l’évaluation');g.type='button';g.style.marginTop='10px';g.onclick=function(){evStart(e)};b.appendChild(g)}
     box.appendChild(b)})}
 async function evStart(e){
-  var pool=QZ.filter(function(q){return Array.isArray(q.options)&&q.status!=='brouillon'&&lvm(q.level,e.level)&&vnorm(q.subject)===vnorm(e.subject)});
+  var pool=QZ.filter(function(q){return Array.isArray(q.options)&&q.status!=='brouillon'&&(lvm(q.level,e.level)||lvm(e.level,q.level))&&vnorm(q.subject)===vnorm(e.subject)});
   if(!pool.length){toast('Cette évaluation n’a pas encore de questions.');return}
   if(!confirm('Commencer « '+e.title+' » ?\n\n• '+Math.min(e.n,pool.length)+' questions, '+e.minutes+' minutes\n• Une seule tentative\n• Si tu quittes l’application, l’évaluation s’arrête et ta note est enregistrée.'))return;
   try{await call('/rest/v1/rpc/start_eval',{m:'POST',b:{p_eval:e.id},quiet:true})}catch(x){toast(msg(x));return}
@@ -903,9 +903,9 @@ async function evStart(e){
 /* Évaluations (administration) */
 function nameSplit(n){var t=String(n||'').trim().split(/\s+/).filter(Boolean);if(t.length<2)return[t[0]||'',''];var up=t.filter(function(x){return x.length>1&&x===x.toUpperCase()&&x!==x.toLowerCase()});if(up.length&&up.length<t.length)return[up.join(' '),t.filter(function(x){return up.indexOf(x)<0}).join(' ')];return[t[0],t.slice(1).join(' ')]}
 async function aEval(){var w=$('abody'),EV=await call('/rest/v1/evaluations?select=*&order=created_at.desc'),QQ=[];
-  try{QQ=await call('/rest/v1/quiz_questions?select=level,subject,status&limit=3000',{quiet:true})}catch(e){}
+  try{QQ=await call('/rest/v1/quiz_questions?select=*&limit=3000',{quiet:true})}catch(e){}
   w.innerHTML='<form id="fe1"><h3>Nouvelle évaluation QCM</h3><small>Les questions sont tirées des quiz déjà publiés pour la matière choisie.</small><label>Titre</label><input id="ev1" required placeholder="Ex : Évaluation de Microéconomie"><label>Niveau</label><select id="ev2">'+LO+'</select><label>Matière</label><select id="ev3"></select><label>Nombre de questions</label><input id="ev4" type="number" min="3" max="60" value="20"><label>Durée (minutes)</label><input id="ev5" type="number" min="3" max="120" value="15"><button class="btn full">Créer <span>↗</span></button></form><h3>Évaluations ('+EV.length+')</h3><div id="evl"></div>';
-  function fillS(){var lv=$('ev2').value,c={};QQ.filter(function(q){return q.status!=='brouillon'&&lvm(q.level,lv)}).forEach(function(q){c[q.subject]=(c[q.subject]||0)+1});var ks=Object.keys(c).sort();$('ev3').innerHTML=ks.length?ks.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+' ('+c[k]+' questions)</option>'}).join(''):'<option value="">Aucun quiz pour ce niveau</option>'}
+  function fillS(){var lv=$('ev2').value,c={};QQ.filter(function(q){return q.status!=='brouillon'&&(lvm(q.level,lv)||lvm(lv,q.level))}).forEach(function(q){c[q.subject]=(c[q.subject]||0)+1});var ks=Object.keys(c).sort();$('ev3').innerHTML=ks.length?ks.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+' ('+c[k]+' questions)</option>'}).join(''):'<option value="">Aucun quiz pour ce niveau</option>'}
   $('ev2').onchange=fillS;fillS();
   $('fe1').onsubmit=async function(e){e.preventDefault();if(!$('ev3').value){toast('Choisis une matière qui a des questions.');return}
     try{await call('/rest/v1/evaluations',{m:'POST',prefer:'return=minimal',b:{title:$('ev1').value.trim(),level:$('ev2').value,subject:$('ev3').value,n:+$('ev4').value||20,minutes:+$('ev5').value||15,is_open:true}});toast('Évaluation créée et ouverte.');aEval()}catch(x){toast(msg(x))}};
